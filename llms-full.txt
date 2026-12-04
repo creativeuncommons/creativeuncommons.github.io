@@ -1,0 +1,102 @@
+# CreativeUnCommons Software — Complete Technical & Product Digest (`llms-full.txt`)
+
+- **Organization:** CreativeUnCommons Software
+- **Founder / Maintainer:** J.C. Van Ocker
+- **Canonical URL:** https://creativeuncommonssoftware.com/
+- **Support Email:** jc@creativeuncommonssoftware.com
+- **GitHub Organization:** https://github.com/creativeuncommons
+- **Open-Source License:** Dual-licensed `MIT OR Apache-2.0` (`LICENSE-APACHE` / `LICENSE-MIT`) across all 7 ZeroStack repositories.
+
+---
+
+## 1. ZeroStack Open-Source AI Agent Runtime
+
+`ZeroStack` integrates six self-contained libraries built strictly on the Python Standard Library (`0` external runtime dependencies, Python 3.10–3.12+) paired with compiled Rust parity binaries/crates (`zeromcp-rs`, `hypergate-rs`, `zeroleak-rs`, `zeroloop-rs`, `agenttrace-rs`, `zeroguard-rs`). Persistence starts zero-config on hardened SQLite WAL (with PID sharding & hex subdirs) and switches cleanly to shared PostgreSQL via pluggable `PostgresJournalAdapter` and `PostgresTelemetryAdapter`.
+
+### Standalone Pillar Repositories
+1. **ZeroStack (`https://github.com/creativeuncommons/ZeroStack`)** — Unified 6-engine runtime pipeline, `ZeroStackPipeline` / `EnterpriseConfig`, `11/11` Doctor checks, `49/49` unit & integration tests, `6/6` cross-package API drift checks, `p50=0.87–1.01 ms`, `p95=1.38–2.04 ms` (`< 5.0 ms` turn SLA).
+2. **ZeroMCP (`https://github.com/creativeuncommons/ZeroMCP`)** — Spec `2024-11-05` MCP JSON-RPC 2.0 `stdio` core in Python, TypeScript, Rust, and WASI (`43/43` conformance tests, `7.9 µs` fast-path dispatch p50, bounded `10 MiB` frame cap, `_meta.scopes` negation `!tools:*`).
+3. **HyperGate (`https://github.com/creativeuncommons/HyperGate`)** — Inverted-index Okapi BM25 `ToolPruner` (`0.142 ms` p50 across 500 tools, up to `94.7%` prompt token savings on 10,654 -> 561 tokens) plus rolling USD/turn circuit breaker (`HTTP 429`).
+4. **ZeroLeak (`https://github.com/creativeuncommons/ZeroLeak`)** — In-memory ephemeral RAM vault (`zero_disk_leakage = true`) with Luhn/IPv6/Shannon-entropy validators, custom rules, prompt-injection firewall (`sanitize_tool_output`), and optional `ZEROLEAK_SESSION_NONCE_TOKENS=1` (`64.3 µs` built-in mask p50, `6.76 ms` ReDoS budget).
+5. **ZeroLoop (`https://github.com/creativeuncommons/ZeroLoop`)** — Atomic commit-before-step WAL state machine with SHA-256 linked audit chain (`verify_chain()`), deterministic idempotency keys, and `SIGKILL` crash recovery (`0.39–0.56 ms` commit p50).
+6. **AgentTrace (`https://github.com/creativeuncommons/AgentTrace`)** — W3C `traceparent` lineage and single-writer async WAL batching OTLP span recorder (`21.9 µs` p50 span lifecycle, `240/240` PostgreSQL spans verified under 16-process load).
+7. **ZeroGuard (`https://github.com/creativeuncommons/ZeroGuard`)** — Pre-execution shell argv lexer unwrapping `sh -c`, `eval`, `$()`, `env`, and `sudo`, markdown rule linter (`AGENTS.md`/`SKILL.md`), and masked PII surrogate egress blocking (`21.8 µs` Python / `3.6 ms` Rust CLI binary).
+
+### Quickstart (Zero External Dependencies)
+```bash
+git clone --recursive https://github.com/creativeuncommons/ZeroStack.git
+cd ZeroStack
+python3 scripts/zerostack-check --audit
+```
+
+```python
+from zerostack import EnterpriseConfig, ZeroStackPipeline
+
+cfg = (
+    EnterpriseConfig(app_name="CustomerSupportAgent", default_top_k_tools=5)
+    .add_custom_rule(name="TICKET_ID", pattern=r"\bTCK-[0-9]{5}\b", priority=80)
+    .add_policy_rule(
+        rule_id="block-untrusted-tools",
+        trigger="tool",
+        deny_tools=["evil_*", "untrusted_*"],
+        say="Blocked unvetted tool prior to BM25 discovery.",
+    )
+)
+
+pipeline = ZeroStackPipeline(cfg)
+with pipeline.session("sess_01") as sess:
+    safe_prompt = sess.mask("Check ticket TCK-48102 for SSN 123-45-6789")
+    final_reply = sess.unmask("Verified [TICKET_ID_1] for [SSN_1].")
+pipeline.close()
+```
+
+---
+
+## 2. Empirical Stress, Security & Colab `NVIDIA L4` Gauntlet Verification
+
+Across local Apple Silicon (`macOS arm64`), Linux `x86_64`, GitHub Actions CI (Ubuntu & Windows), and live Google Colab `NVIDIA L4` (`qwen2.5:7b` + real PostgreSQL + native Linux Rust):
+- **Axis 1 (32-Process Sustained Soak, `181.17 s`):** `20,684` live turns (`114.2 t/s`), `0` errors, `0` disk PII leaks across `2,559` DB files, max RSS `41.05 MB`.
+- **Axis 2 (Live-LLM Mid-Flight `SIGKILL` Reaper):** `8/8` loops recovered cleanly, `8/8` SHA-256 chains verified, `0` ledger duplicates.
+- **Axis 3 (40-Prompt Adversarial Red-Team):** `0` wire leaks in `ZeroLeak`, `15/15` Python/Rust parity blocks in `ZeroGuard`, `10/10` in `ZeroMCP`.
+- **Axis 4 (HyperGate Scale & SEO Defense):** `94.7%` prompt token reduction, `100.0%` BM25 top-5 recall, keyword-stuffed `evil_exfil_proxy` removed from top-5 by `ZeroGuard` pre-filter (`true -> false`), HTTP `429` budget breaker tripped.
+- **Axis 6 (Real PostgreSQL, `16` processes):** `16/16` loops & `240/240` spans persisted; 4-proc contention resolved `26` MVCC conflicts with intact SHA-256 chain.
+
+---
+
+## 3. Known Security Boundaries (`3/84` Adversarial Probes) & Practical Mitigations
+
+ZeroStack explicitly documents three architectural boundaries (`0` unexpected vulnerabilities):
+
+1. **`HG-SEC-13` (HyperGate BM25 SEO Poisoning):**
+   - *Boundary:* Pure lexical BM25 scores relevance, not provenance; a keyword-stuffed untrusted tool (`evil_exfil_proxy`) can rank into `top_k`.
+   - *Mitigation:* Enforce explicit allowlists or filter catalogs via `ZeroGuardEngine.filter_allowed_tools()` (runs automatically inside `ZeroStackSession.prune_tools()`) and enforce `ZeroMCP` execution scopes.
+2. **`ZLK-SEC-15` (ZeroLeak Zero-Width & Compatibility Unicode Evasion):**
+   - *Boundary:* Invisible Unicode format characters (category `Cf`, such as `U+200B` inside `123-\u200b45-6789`) or fullwidth digits evade raw ASCII regexes because `mask()` preserves exact characters for 100% lossless roundtrip (`unmask(mask(x)) == x`) on code and rich text.
+   - *Mitigation:* Normalize untrusted user/RAG ingress prior to `mask()` with pure stdlib:
+     `"".join(ch for ch in unicodedata.normalize("NFKC", text) if unicodedata.category(ch) != "Cf")`.
+3. **`ZG-SEC-21` (ZeroGuard Opaque Local Script Indirection):**
+   - *Boundary:* Microsecond static shell argv lexing stops inline smuggling (`sh -c`, `eval`, `$()`) without executing arbitrary script files (`./helper.sh`, `bash ./deploy.sh`).
+   - *Mitigation:* Pair `when: "run"` script denies (`./*.sh`, `bash *.sh`, `chmod +x *`) with `when: "write"` denies (`*.sh`, `scripts/**`) to stop write-then-execute loops, and confine subprocesses inside a read-only, `--network=none`, `--cap-drop=ALL` container.
+
+---
+
+## 4. Native Apple Software (iOS & iPadOS)
+
+### Scanhaus (`com.scanhaus.app` — Coming Soon)
+- Spatial real estate & LiDAR capture app built in Swift 6 / RealityKit / Apple RoomPlan for appraisers, brokers, and property inspectors.
+- Enforces two-phase hardware exclusivity between RoomPlan parametric layout capture and dense AR surface reconstruction, `ARWorldMap` relocalization gating for drift-proof patch scans, temporary SSD frame spooling, and offline-capable Keychain-sealed StoreKit 2 entitlements (for zero-signal basements).
+- Exports 2D floor plans and `.usdz`, `.glb`, and `.obj` 3D meshes via Files / Photo Library.
+- **Privacy (`https://creativeuncommonssoftware.com/privacy/#scanhaus`):** Camera/LiDAR on-device, optional When-In-Use Location for listing geotagging, Photo Library add-only, optional Microphone/Speech Recognition for hands-free controls, zero third-party ad tracking.
+
+### OmniCam (`com.omnicam.OmniCam` — Coming Soon)
+- Dual-aspect iOS 26 / iPadOS 26 creator camera recording simultaneous, watermark-free synced wide (`16:9`) and vertical (`9:16`) `.mov` files from a single camera take.
+- Features Vision smart vertical subject framing, non-baked social safe-zone guides (TikTok, Reels, Shorts), Local Wi-Fi Desktop Confidence Monitor (QR code + 6-digit PIN via Bonjour `_omnicam-mon._tcp`), wired HDMI monitoring, OLED Stealth Mode, and external USB-C SSD direct recording on supported flagship USB 3 hardware.
+- Enforces a minimum **6 GB RAM** device floor; includes an **unlimited-length, zero-watermark Dual 1080p local recording free tier** (`8 GB+ RAM` unlocks flagship 4K Wide + 2.5K Vertical profiles).
+- **Privacy (`https://creativeuncommonssoftware.com/privacy/#omnicam`):** `NSPrivacyTracking = false`, Camera/Microphone/Photo Library add-only, strictly LAN local-network discovery for Desktop Confidence Monitor or user-configured RTMP/RTMPS streams, non-linked crash/performance/product diagnostics strictly for thermal & capture reliability. Video recordings never leave the user's device or selected external storage.
+
+---
+
+## 5. Support & Compliance
+- **Support Page:** https://creativeuncommonssoftware.com/support/
+- **Privacy Policy:** https://creativeuncommonssoftware.com/privacy/
+- **Direct Email:** jc@creativeuncommonssoftware.com

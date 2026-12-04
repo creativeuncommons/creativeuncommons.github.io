@@ -1,0 +1,33 @@
+# CreativeUnCommons Software
+
+> Deterministic, zero-dependency open-source AI agent infrastructure (`ZeroStack`, dual-licensed `MIT OR Apache-2.0`) and native Swift 6 Apple iOS/iPadOS engineering software (`Scanhaus` and `OmniCam`), founded and operated by J.C. Van Ocker.
+
+- Canonical Site: https://creativeuncommonssoftware.com/
+- Complete Single-Fetch Markdown Digest: https://creativeuncommonssoftware.com/llms-full.txt
+- Contact & Support: jc@creativeuncommonssoftware.com
+- GitHub Organization: https://github.com/creativeuncommons
+
+## Open-Source AI Agent Infrastructure (`ZeroStack`)
+
+- [ZeroStack Documentation & How-To Hub](https://creativeuncommonssoftware.com/zerostack/): Unified 6-engine runtime (`0` external Python dependencies, `< 2.1 ms` composite p95 turn overhead), SQLite WAL + pluggable PostgreSQL adapters, Colab NVIDIA L4 / Linux `x86_64` benchmarks, and mitigation recipes. Repository: https://github.com/creativeuncommons/ZeroStack
+- [ZeroMCP](https://creativeuncommonssoftware.com/zerostack/#zeromcp): Raw JSON-RPC 2.0 MCP server/client (`7.9 µs` p50 fast dispatch) across Python, TypeScript, Rust, and WebAssembly with bounded `10 MiB` framing and `!tools:*` capability scopes. Repository: https://github.com/creativeuncommons/ZeroMCP
+- [HyperGate](https://creativeuncommonssoftware.com/zerostack/#hypergate): Okapi BM25 tool catalog pruner (`0.142 ms` for 500 tools, ~`95%` prompt token savings) and runaway loop USD/turn circuit breaker (`HTTP 429`). Includes `HG-SEC-13` SEO poisoning mitigations. Repository: https://github.com/creativeuncommons/HyperGate
+- [ZeroLeak](https://creativeuncommonssoftware.com/zerostack/#zeroleak): Ephemeral RAM vault reversible PII & secrets firewall (`64.3 µs` mask p50) with zero raw disk secret persistence. Includes `ZLK-SEC-15` Unicode pre-normalization guide. Repository: https://github.com/creativeuncommons/ZeroLeak
+- [ZeroLoop](https://creativeuncommonssoftware.com/zerostack/#zeroloop): Commit-before-step SHA-256 hash-chained durable WAL state machine (`0.39–0.56 ms` commit) with idempotency keys and `SIGKILL` crash recovery. Repository: https://github.com/creativeuncommons/ZeroLoop
+- [AgentTrace](https://creativeuncommonssoftware.com/zerostack/#agenttrace): W3C traceparent context propagation & async single-writer WAL OTLP telemetry (`21.9 µs` p50 span lifecycle). Repository: https://github.com/creativeuncommons/AgentTrace
+- [ZeroGuard](https://creativeuncommonssoftware.com/zerostack/#zeroguard): Pre-execution shell argv lexer, `AGENTS.md`/`SKILL.md` linter, and masked PII surrogate egress firewall (`21.8 µs` Python / `3.6 ms` Rust CLI). Includes `ZG-SEC-21` script indirection & container isolation recipes. Repository: https://github.com/creativeuncommons/ZeroGuard
+
+## Known Security Boundaries & Practical Mitigations
+
+- [Security Boundary Matrix](https://creativeuncommonssoftware.com/zerostack/#boundaries): Explicit coverage of `HG-SEC-13` (BM25 SEO tool-catalog poisoning mitigated via `ZeroGuardEngine.filter_allowed_tools()` and allowlists), `ZLK-SEC-15` (zero-width `U+200B` / fullwidth Unicode evasion mitigated via `unicodedata` `NFKC` + category `Cf` stripping prior to `mask()`), and `ZG-SEC-21` (opaque `./helper.sh` indirection mitigated via paired `run`+`write` policies and read-only container sandboxing).
+
+## Apple Software (iOS & iPadOS)
+
+- [Apple Software Catalog](https://creativeuncommonssoftware.com/apps/): Native Swift 6 mobile software overview.
+- [Scanhaus (iOS)](https://creativeuncommonssoftware.com/apps/scanhaus/): Spatial real estate & LiDAR/RoomPlan scanner for appraisers, brokers, and property professionals exporting 2D floor plans and `.usdz`/`.glb`/`.obj` 3D meshes on-device with offline Keychain StoreKit 2 entitlements.
+- [OmniCam (iOS 26 & iPadOS 26)](https://creativeuncommonssoftware.com/apps/omnicam/): Dual-aspect creator camera capturing simultaneous watermark-free wide (`16:9`) and vertical (`9:16`) `.mov` videos in a single take, featuring Vision vertical framing, social safe zones, unlimited free Dual 1080p local recording on 6 GB+ RAM hardware, and a zero-install LAN Wi-Fi Confidence Monitor.
+
+## Support & Privacy Compliance
+
+- [Support Hub](https://creativeuncommonssoftware.com/support/): Troubleshooting FAQs and direct engineering support (`jc@creativeuncommonssoftware.com`).
+- [Privacy Policy](https://creativeuncommonssoftware.com/privacy/): App Store privacy disclosures (`#scanhaus` and `#omnicam`, `NSPrivacyTracking = false`, zero third-party ad trackers).

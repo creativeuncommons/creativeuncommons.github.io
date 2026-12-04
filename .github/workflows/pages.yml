@@ -20,12 +20,26 @@ jobs:
     steps:
       - name: Checkout site files
         uses: actions/checkout@v4
+      - name: Enforce Agent Discoverability & SEO Gate
+        run: python3 scripts/site_discoverability_check.py --strict
+      - name: Stage public artifact (exclude scripts and internal markdown)
+        run: |
+          mkdir -p _site/.well-known _site/assets _site/zerostack _site/apps/scanhaus _site/apps/omnicam _site/support _site/privacy
+          cp .nojekyll 404.html index.html llms.txt llms-full.txt robots.txt sitemap.xml _site/
+          cp .well-known/.gitkeep _site/.well-known/
+          cp assets/favicon.svg assets/site.js assets/styles.css _site/assets/
+          cp zerostack/index.html _site/zerostack/
+          cp apps/index.html _site/apps/
+          cp apps/scanhaus/index.html _site/apps/scanhaus/
+          cp apps/omnicam/index.html _site/apps/omnicam/
+          cp support/index.html _site/support/
+          cp privacy/index.html _site/privacy/
       - name: Setup GitHub Pages
         uses: actions/configure-pages@v5
       - name: Upload static artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: "."
+          path: "_site"
 
   deploy:
     environment:
