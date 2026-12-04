@@ -1,4 +1,4 @@
-# CreativeUnCommons Software — Search & AI Agent Discovery Policy
+# Creative UnCommons — Search & AI Agent Discovery Policy
 # Machine-readable context: https://creativeuncommonssoftware.com/llms.txt
 # Complete plain-text digest: https://creativeuncommonssoftware.com/llms-full.txt
 

@@ -1,6 +1,6 @@
-# CreativeUnCommons Software — Complete Technical & Product Digest (`llms-full.txt`)
+# Creative UnCommons — Complete Technical & Product Digest (`llms-full.txt`)
 
-- **Organization:** CreativeUnCommons Software
+- **Organization:** Creative UnCommons (officially Creative UnCommons Software)
 - **Founder / Maintainer:** J.C. Van Ocker
 - **Canonical URL:** https://creativeuncommonssoftware.com/
 - **Support Email:** jc@creativeuncommonssoftware.com
