@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Support &amp; Troubleshooting | CreativeUnCommons Software</title>
+  <meta name="description" content="Official support hub for Scanhaus, OmniCam, and ZeroStack software by CreativeUnCommons Software.">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-brand" href="/">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="12" height="12" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M5 8H11M8 5V11" stroke="currentColor" stroke-width="1.6"/>
+          </svg>
+        </span>
+        <span>CreativeUnCommons Software</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="primary-nav" hidden>Menu</button>
+        <ul id="primary-nav" class="nav-list" data-nav-list>
+          <li><a href="/">Home</a></li>
+          <li><a href="/zerostack/">ZeroStack &amp; Docs</a></li>
+          <li><a href="/apps/">Apple Apps</a></li>
+          <li><a href="/support/" aria-current="page">Support</a></li>
+          <li><a href="/privacy/">Privacy</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <section class="hero-sub">
+      <div class="container">
+        <span class="section-index">Help Desk // Direct Engineering Support</span>
+        <h1>CreativeUnCommons Software Support</h1>
+        <p class="lead">Direct developer support for our iOS apps (<code>Scanhaus</code> and <code>OmniCam</code>) and our open-source <code>ZeroStack</code> suite.</p>
+        <div class="callout">
+          <strong>Direct Contact Email:</strong> <a href="mailto:jc@creativeuncommonssoftware.com">jc@creativeuncommonssoftware.com</a><br>
+          <span>For iOS app issues, include your app name, iOS version, device model (e.g., iPhone 16 Pro), and a brief description of the issue.</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="omnicam" class="section" aria-labelledby="h-sup-omnicam">
+      <div class="container">
+        <span class="section-index">01 / OmniCam Support</span>
+        <h2 id="h-sup-omnicam">OmniCam (iOS &amp; iPadOS)</h2>
+
+        <div class="accordion">
+          <details>
+            <summary>
+              <svg class="summary-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="1.8"/></svg>
+              <span>How do I connect the Wi-Fi Desktop Confidence Monitor?</span>
+            </summary>
+            <div class="details-body">
+              <p>Connect both your iPhone/iPad and your Mac or PC to the same Wi-Fi network. Tap the <strong>Monitor</strong> pill in the top-right viewfinder corner, scan the on-screen QR code (or type the shown local URL into any computer browser), and enter the 6-digit PIN.</p>
+            </div>
+          </details>
+          <details>
+            <summary>
+              <svg class="summary-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="1.8"/></svg>
+              <span>Are the framing rectangles and TikTok/Reels safe zones saved in my video?</span>
+            </summary>
+            <div class="details-body">
+              <p>No. Both the white <code>16:9</code> box, orange <code>9:16</code> crop rectangle, and social UI safe-zone overlays are strictly live viewfinder guides. Your exported wide and vertical <code>.mov</code> files are completely clean and watermark-free.</p>
+            </div>
+          </details>
+          <details>
+            <summary>
+              <svg class="summary-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="1.8"/></svg>
+              <span>Why does OmniCam require iOS 26 / iPadOS 26 and at least 6 GB of RAM?</span>
+            </summary>
+            <div class="details-body">
+              <p>Recording synchronized wide and vertical video streams simultaneously requires dual hardware encoder headroom and bounded buffer pools. Devices with at least 6 GB RAM support unlimited-length Dual 1080p capture; devices with &ge; 8 GB RAM unlock 4K studio and external USB 3 SSD workflows.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="scanhaus" class="section" aria-labelledby="h-sup-scanhaus">
+      <div class="container">
+        <span class="section-index">02 / Scanhaus Support</span>
+        <h2 id="h-sup-scanhaus">Scanhaus (iOS LiDAR &amp; RoomPlan)</h2>
+
+        <div class="accordion">
+          <details>
+            <summary>
+              <svg class="summary-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="1.8"/></svg>
+              <span>How do I export floor plans and 3D meshes?</span>
+            </summary>
+            <div class="details-body">
+              <p>Completed scans export <code>.usdz</code>, <code>.glb</code>, and <code>.obj</code> 3D assets alongside 2D floor plan outputs directly to the iOS Files app (via Apple Document Sharing) or your Photo Library.</p>
+            </div>
+          </details>
+          <details>
+            <summary>
+              <svg class="summary-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="1.8"/></svg>
+              <span>What happens if I scan a basement with no cellular or Wi-Fi signal?</span>
+            </summary>
+            <div class="details-body">
+              <p>All RoomPlan and LiDAR scanning runs locally on-device without uploading data, and active StoreKit 2 entitlements are cached securely in the iOS Keychain so offline basement scans remain uninterrupted.</p>
+            </div>
+          </details>
+          <details>
+            <summary>
+              <svg class="summary-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="1.8"/></svg>
+              <span>How do I restore or manage a subscription?</span>
+            </summary>
+            <div class="details-body">
+              <p>Open <strong>Settings &rarr; Restore Purchases</strong> inside Scanhaus, or manage your App Store subscription anytime in Apple iOS <strong>Settings &rarr; Apple Account &rarr; Subscriptions</strong>.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="zerostack" class="section" aria-labelledby="h-sup-zs">
+      <div class="container">
+        <span class="section-index">03 / Open-Source ZeroStack Support</span>
+        <h2 id="h-sup-zs">ZeroStack Libraries &amp; Bug Reports</h2>
+        <p class="prose">For bug reports, security boundary questions, or pull requests on <code>ZeroStack</code>, <code>ZeroMCP</code>, <code>HyperGate</code>, <code>ZeroLeak</code>, <code>ZeroLoop</code>, <code>AgentTrace</code>, or <code>ZeroGuard</code>, please open an issue on the relevant repository under <a href="https://github.com/creativeuncommons">github.com/creativeuncommons</a> or email <a href="mailto:jc@creativeuncommonssoftware.com">jc@creativeuncommonssoftware.com</a> for security disclosures.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <strong>CreativeUnCommons Software</strong>
+          <p class="muted">Zero-dependency AI runtime infrastructure and native Apple engineering software by J.C. Van Ocker.</p>
+        </div>
+        <div>
+          <strong>ZeroStack</strong>
+          <ul class="footer-list">
+            <li><a href="/zerostack/">Documentation Hub</a></li>
+            <li><a href="/zerostack/#benchmarks">Verified Benchmarks</a></li>
+            <li><a href="/zerostack/#boundaries">Security Boundaries</a></li>
+            <li><a href="https://github.com/creativeuncommons/ZeroStack">ZeroStack GitHub</a></li>
+          </ul>
+        </div>
+        <div>
+          <strong>Apple Software</strong>
+          <ul class="footer-list">
+            <li><a href="/apps/">Apps Overview</a></li>
+            <li><a href="/apps/scanhaus/">Scanhaus (iOS)</a></li>
+            <li><a href="/apps/omnicam/">OmniCam (iOS)</a></li>
+          </ul>
+        </div>
+        <div>
+          <strong>Compliance &amp; Help</strong>
+          <ul class="footer-list">
+            <li><a href="/support/">App &amp; Docs Support</a></li>
+            <li><a href="/privacy/">Privacy Policy</a></li>
+            <li><a href="mailto:jc@creativeuncommonssoftware.com">jc@creativeuncommonssoftware.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-legal">
+        &copy; 2026 J.C. Van Ocker / CreativeUnCommons Software.
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/site.js" defer></script>
+</body>
+</html>

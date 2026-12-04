@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Scanhaus (iOS) — Spatial Real Estate &amp; LiDAR Capture | CreativeUnCommons Software</title>
+  <meta name="description" content="Scanhaus captures iOS LiDAR depth streams, RoomPlan layouts, and iterative patch scans into 2D floor plans and 3D meshes (.usdz, .glb, .obj) cleanly on-device.">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-brand" href="/">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="12" height="12" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M5 8H11M8 5V11" stroke="currentColor" stroke-width="1.6"/>
+          </svg>
+        </span>
+        <span>CreativeUnCommons Software</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="primary-nav" hidden>Menu</button>
+        <ul id="primary-nav" class="nav-list" data-nav-list>
+          <li><a href="/">Home</a></li>
+          <li><a href="/zerostack/">ZeroStack &amp; Docs</a></li>
+          <li><a href="/apps/" aria-current="page">Apple Apps</a></li>
+          <li><a href="/support/">Support</a></li>
+          <li><a href="/privacy/">Privacy</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <section class="hero-sub">
+      <div class="container">
+        <span class="section-index">Apple App // iOS Spatial Capture</span>
+        <h1>Scanhaus</h1>
+        <p class="lead">Native Swift 6 spatial real estate capture built with Apple RealityKit and RoomPlan—transforming LiDAR depth streams and guided multi-pass scans into accurate 2D floor plans and 3D meshes on-device.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="/support/#scanhaus">Scanhaus Support</a>
+          <a class="btn btn-secondary" href="/privacy/#scanhaus">Scanhaus Privacy Policy</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="h-scanhaus-arch">
+      <div class="container">
+        <span class="section-index">01 / Architecture &amp; Field Reliability</span>
+        <h2 id="h-scanhaus-arch">Designed for Property Inspectors, Appraisers &amp; Brokers</h2>
+        <p class="prose">Scanhaus separates parametric structural scanning from dense surface capture to prevent camera/ARKit session conflicts and eliminate thermal/memory crashes during multi-room site visits.</p>
+
+        <dl class="spec-list">
+          <div>
+            <dt>Two-Phase Sensor Pipeline</dt>
+            <dd>Strict hardware handoff between RoomPlan semantic geometry (walls, doors, windows) and dense mesh reconstruction.</dd>
+          </div>
+          <div>
+            <dt>Drift-Proof Patch Scanning</dt>
+            <dd><code>ARWorldMap</code> relocalization gates verify normal tracking before appending missing corners or patch passes.</dd>
+          </div>
+          <div>
+            <dt>Open Export Formats</dt>
+            <dd>2D floor plan sheets plus industry-standard 3D geometry exports (<code>.usdz</code>, <code>.glb</code>, <code>.obj</code>) accessible via the iOS Files app.</dd>
+          </div>
+          <div>
+            <dt>Offline Basement Readiness</dt>
+            <dd>On-device SSD scratch spooling and StoreKit 2 cryptographic entitlements sealed in the iOS Keychain for zero-signal basements.</dd>
+          </div>
+        </dl>
+
+        <div class="callout">
+          <strong>Availability &amp; Permissions:</strong> Scanhaus is engineered exclusively for Apple hardware (<code>arm64</code> iOS/iPadOS). Review optional location geotagging, camera, and voice-command disclosures in the <a href="/privacy/#scanhaus">Scanhaus Privacy Section</a>.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <strong>CreativeUnCommons Software</strong>
+          <p class="muted">Zero-dependency AI runtime infrastructure and native Apple engineering software by J.C. Van Ocker.</p>
+        </div>
+        <div>
+          <strong>ZeroStack</strong>
+          <ul class="footer-list">
+            <li><a href="/zerostack/">Documentation Hub</a></li>
+            <li><a href="/zerostack/#benchmarks">Verified Benchmarks</a></li>
+            <li><a href="/zerostack/#boundaries">Security Boundaries</a></li>
+            <li><a href="https://github.com/creativeuncommons/ZeroStack">ZeroStack GitHub</a></li>
+          </ul>
+        </div>
+        <div>
+          <strong>Apple Software</strong>
+          <ul class="footer-list">
+            <li><a href="/apps/">Apps Overview</a></li>
+            <li><a href="/apps/scanhaus/">Scanhaus (iOS)</a></li>
+            <li><a href="/apps/omnicam/">OmniCam (iOS)</a></li>
+          </ul>
+        </div>
+        <div>
+          <strong>Compliance &amp; Help</strong>
+          <ul class="footer-list">
+            <li><a href="/support/">App &amp; Docs Support</a></li>
+            <li><a href="/privacy/">Privacy Policy</a></li>
+            <li><a href="mailto:jc@creativeuncommonssoftware.com">jc@creativeuncommonssoftware.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-legal">
+        &copy; 2026 J.C. Van Ocker / CreativeUnCommons Software.
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/site.js" defer></script>
+</body>
+</html>

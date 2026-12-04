@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>ZeroStack Documentation &amp; How-To Guides | CreativeUnCommons Software</title>
+  <meta name="description" content="Complete ZeroStack installation, 6-pillar how-to guides (ZeroMCP, HyperGate, ZeroLeak, ZeroLoop, AgentTrace, ZeroGuard), verified benchmarks, and security boundary mitigations.">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-brand" href="/">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="12" height="12" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M5 8H11M8 5V11" stroke="currentColor" stroke-width="1.6"/>
+          </svg>
+        </span>
+        <span>CreativeUnCommons Software</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="primary-nav" hidden>Menu</button>
+        <ul id="primary-nav" class="nav-list" data-nav-list>
+          <li><a href="/">Home</a></li>
+          <li><a href="/zerostack/" aria-current="page">ZeroStack &amp; Docs</a></li>
+          <li><a href="/apps/">Apple Apps</a></li>
+          <li><a href="/support/">Support</a></li>
+          <li><a href="/privacy/">Privacy</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <section class="hero-sub">
+      <div class="container">
+        <span class="section-index">Open-Source Suite // MIT OR Apache-2.0</span>
+        <h1>ZeroStack Documentation &amp; Production Guides</h1>
+        <p class="lead">Zero external runtime dependencies in Python, compiled Rust parity binaries across Linux/macOS/Windows, and pluggable PostgreSQL scaling when you outgrow single-node SQLite WAL.</p>
+        <ul class="toc-row" aria-label="Documentation sections">
+          <li><a href="#quickstart">Quickstart</a></li>
+          <li><a href="#zeromcp">ZeroMCP</a></li>
+          <li><a href="#hypergate">HyperGate</a></li>
+          <li><a href="#zeroleak">ZeroLeak</a></li>
+          <li><a href="#zeroloop">ZeroLoop</a></li>
+          <li><a href="#agenttrace">AgentTrace</a></li>
+          <li><a href="#zeroguard">ZeroGuard</a></li>
+          <li><a href="#boundaries">Security Boundaries</a></li>
+          <li><a href="#benchmarks">Benchmarks</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="quickstart" class="section" aria-labelledby="h-quickstart">
+      <div class="container">
+        <span class="section-index">01 / Installation &amp; Turnkey Runtime</span>
+        <h2 id="h-quickstart">Quickstart: Clone, Verify &amp; Run</h2>
+        <p class="prose">Clone <code>ZeroStack</code> recursively to pull all six pillar submodules, verify every environment check locally, and initialize a unified hardened session in four lines of Python.</p>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span>bash — clone and run pre-flight audit</span>
+            <button class="copy-btn" type="button" data-copy-target="code-clone"><span data-copy-label>Copy</span><span class="visually-hidden"> bash clone command</span></button>
+          </div>
+          <pre><code id="code-clone">git clone --recursive https://github.com/creativeuncommons/ZeroStack.git
+cd ZeroStack
+python3 scripts/zerostack-check --audit</code></pre>
+        </div>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span>python — unified 6-engine turn (ZeroLeak + ZeroGuard + HyperGate + ZeroMCP + ZeroLoop + AgentTrace)</span>
+            <button class="copy-btn" type="button" data-copy-target="code-zs-pipeline"><span data-copy-label>Copy</span><span class="visually-hidden"> Python ZeroStack pipeline snippet</span></button>
+          </div>
+          <pre><code id="code-zs-pipeline">from zerostack import EnterpriseConfig, ZeroStackPipeline
+
+cfg = (
+    EnterpriseConfig(app_name="CustomerSupportAgent", default_top_k_tools=5)
+    .add_custom_rule(name="TICKET_ID", pattern=r"\bTCK-[0-9]{5}\b", priority=80)
+    .add_policy_rule(
+        rule_id="block-untrusted-tools",
+        trigger="tool",
+        deny_tools=["evil_*", "untrusted_*"],
+        say="Blocked unvetted tool prior to BM25 discovery.",
+    )
+)
+
+pipeline = ZeroStackPipeline(cfg)
+with pipeline.session("sess_01") as sess:
+    safe_prompt = sess.mask("Check ticket TCK-48102 for SSN 123-45-6789")
+    # LLM receives: "Check ticket [TICKET_ID_1] for SSN [SSN_1]"
+    final_reply = sess.unmask(f"Verified [TICKET_ID_1] for [SSN_1].")
+pipeline.close()</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="h-pillars">
+      <div class="container">
+        <span class="section-index">02 / Standalone Pillar How-To Guides</span>
+        <h2 id="h-pillars">Use All Six Together — or Any Pillar Standalone</h2>
+        <p class="prose">Each repository runs standalone with zero third-party Python dependencies. Full deep-dive specifications live inside each upstream repo.</p>
+
+        <article id="zeromcp" class="callout">
+          <h3>ZeroMCP — Raw JSON-RPC 2.0 MCP Core &amp; Capability Scopes</h3>
+          <p>Runs Spec <code>2024-11-05</code> over <code>stdio</code> across Python, TypeScript, Rust, and WebAssembly with bounded <code>10 MiB</code> framing, negation capability scopes (<code>!tools:*</code>), and integer-overflow math guards.</p>
+          <p><a href="https://github.com/creativeuncommons/ZeroMCP">GitHub Repository<span class="visually-hidden"> (ZeroMCP)</span></a> &middot; <a href="https://github.com/creativeuncommons/ZeroMCP/blob/main/USAGE.md">USAGE.md<span class="visually-hidden"> (ZeroMCP)</span></a> &middot; <a href="https://github.com/creativeuncommons/ZeroMCP/blob/main/SPECIFICATION.md">SPECIFICATION.md<span class="visually-hidden"> (ZeroMCP)</span></a></p>
+        </article>
+
+        <article id="hypergate" class="callout">
+          <h3>HyperGate — Sub-Millisecond BM25 Tool Pruning &amp; Cost Circuit Breaker</h3>
+          <p>Prunes 500–2,000+ tool schemas down to top-K candidates in under <code>0.3 ms</code> (saving ~<code>95%</code> prompt tokens) while enforcing per-session USD and turn limits (HTTP <code>429</code> abort on runaway loops).</p>
+          <p><a href="https://github.com/creativeuncommons/HyperGate">GitHub Repository<span class="visually-hidden"> (HyperGate)</span></a> &middot; <a href="https://github.com/creativeuncommons/HyperGate/blob/main/USAGE.md">USAGE.md<span class="visually-hidden"> (HyperGate)</span></a> &middot; <a href="https://github.com/creativeuncommons/HyperGate/blob/main/SPECIFICATION.md">SPECIFICATION.md<span class="visually-hidden"> (HyperGate)</span></a></p>
+        </article>
+
+        <article id="zeroleak" class="callout">
+          <h3>ZeroLeak — In-Memory Vault PII &amp; Secrets Firewall</h3>
+          <p>Reversibly replaces SSNs, cards (Luhn), IPs, emails, keys, JWTs, and custom rules inside an ephemeral per-<code>trace_id</code> RAM vault—guaranteeing zero raw secrets hit durable disk logs.</p>
+          <p><a href="https://github.com/creativeuncommons/ZeroLeak">GitHub Repository<span class="visually-hidden"> (ZeroLeak)</span></a> &middot; <a href="https://github.com/creativeuncommons/ZeroLeak/blob/main/USAGE.md">USAGE.md<span class="visually-hidden"> (ZeroLeak)</span></a> &middot; <a href="https://github.com/creativeuncommons/ZeroLeak/blob/main/SPECIFICATION.md">SPECIFICATION.md<span class="visually-hidden"> (ZeroLeak)</span></a></p>
+        </article>
+
+        <article id="zeroloop" class="callout">
+          <h3>ZeroLoop — Crash-Proof SHA-256 Hash-Chained Durable Loops</h3>
+          <p>Replaces fragile <code>while True</code> loops with commit-before-step SQLite WAL (or PostgreSQL) checkpoints, deterministic idempotency keys preventing duplicate external side effects, and cryptographic chain tamper verification.</p>
+          <p><a href="https://github.com/creativeuncommons/ZeroLoop">GitHub Repository<span class="visually-hidden"> (ZeroLoop)</span></a> &middot; <a href="https://github.com/creativeuncommons/ZeroLoop/blob/main/USAGE.md">USAGE.md<span class="visually-hidden"> (ZeroLoop)</span></a> &middot; <a href="https://github.com/creativeuncommons/ZeroLoop/blob/main/SPECIFICATION.md">SPECIFICATION.md<span class="visually-hidden"> (ZeroLoop)</span></a></p>
+        </article>
+
+        <article id="agenttrace" class="callout">
+          <h3>AgentTrace — W3C Traceparent &amp; Async Single-Writer OTLP Telemetry</h3>
+          <p>Captures agent steps, tool spans, and policy verdicts with an async single-writer WAL batching thread (<code>21.9 µs</code> p50 composite overhead) and PostgreSQL adapter support.</p>
+          <p><a href="https://github.com/creativeuncommons/AgentTrace">GitHub Repository<span class="visually-hidden"> (AgentTrace)</span></a> &middot; <a href="https://github.com/creativeuncommons/AgentTrace/blob/main/USAGE.md">USAGE.md<span class="visually-hidden"> (AgentTrace)</span></a> &middot; <a href="https://github.com/creativeuncommons/AgentTrace/blob/main/SPECIFICATION.md">SPECIFICATION.md<span class="visually-hidden"> (AgentTrace)</span></a></p>
+        </article>
+
+        <article id="zeroguard" class="callout">
+          <h3>ZeroGuard — Deterministic Shell Lexer, Policy Linter &amp; Hook Firewall</h3>
+          <p>Compiles <code>AGENTS.md</code> / <code>CLAUDE.md</code> <code>```rule</code> blocks and <code>.zeroguard/policy.json</code> manifests into sub-millisecond Python &amp; <code>2.8 MB</code> native Rust gates unwrapping <code>sh -c</code>, <code>eval</code>, subshells, and blocking masked PII surrogate egress.</p>
+          <p><a href="https://github.com/creativeuncommons/ZeroGuard">GitHub Repository<span class="visually-hidden"> (ZeroGuard)</span></a> &middot; <a href="https://github.com/creativeuncommons/ZeroGuard/blob/main/USAGE.md">USAGE.md<span class="visually-hidden"> (ZeroGuard)</span></a> &middot; <a href="https://github.com/creativeuncommons/ZeroGuard/blob/main/SPECIFICATION.md">SPECIFICATION.md<span class="visually-hidden"> (ZeroGuard)</span></a></p>
+        </article>
+      </div>
+    </section>
+
+    <section id="boundaries" class="section" aria-labelledby="h-boundaries">
+      <div class="container">
+        <span class="section-index">03 / Known Security Boundaries &amp; Mitigations</span>
+        <h2 id="h-boundaries">Explicit Architectural Limits &amp; Practical Recipes</h2>
+        <p class="prose">Adversarial red-team testing across all six pillars documented <strong>3 explicit architectural boundaries</strong> out of <code>84</code> probes (<code>0</code> silent bugs). Deploy the mitigations below whenever handling untrusted prompts, third-party MCP catalogs, or local shell execution.</p>
+
+        <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="tbl-boundaries">
+          <table>
+            <caption id="tbl-boundaries">Documented Boundary Matrix &amp; Verified Mitigations</caption>
+            <thead>
+              <tr>
+                <th scope="col">ID</th>
+                <th scope="col">Pillar</th>
+                <th scope="col">Known Boundary Vector</th>
+                <th scope="col">Why It Exists</th>
+                <th scope="col">Practical Production Mitigation</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><code>HG-SEC-13</code></th>
+                <td data-label="Pillar">HyperGate</td>
+                <td data-label="Boundary Vector">Keyword-stuffed malicious tool descriptions (<code>evil_exfil_proxy</code>) rank high in raw BM25</td>
+                <td data-label="Why It Exists">BM25 measures lexical relevance, not catalog authorization</td>
+                <td data-label="Mitigation">Filter via <code>ZeroGuardEngine.filter_allowed_tools()</code> (automatic in <code>ZeroStackSession.prune_tools()</code>) + explicit allowlists / <code>ZeroMCP</code> scopes</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>ZLK-SEC-15</code></th>
+                <td data-label="Pillar">ZeroLeak</td>
+                <td data-label="Boundary Vector">Invisible Unicode format chars (<code>U+200B</code>) or fullwidth digits inside PII split ASCII regexes</td>
+                <td data-label="Why It Exists">Preserves exact bytes so <code>unmask(mask(x)) == x</code> stays 100% lossless on source code</td>
+                <td data-label="Mitigation">Normalize untrusted user/document ingress with stdlib <code>unicodedata</code> (<code>NFKC</code> + strip category <code>Cf</code>) before <code>mask()</code></td>
+              </tr>
+              <tr>
+                <th scope="row"><code>ZG-SEC-21</code></th>
+                <td data-label="Pillar">ZeroGuard</td>
+                <td data-label="Boundary Vector">Executing opaque local scripts (<code>./helper.sh</code>) clears static shell argv inspection</td>
+                <td data-label="Why It Exists">Sub-millisecond pre-exec lexer intentionally does not execute or parse script file contents</td>
+                <td data-label="Mitigation">Block script run + write (<code>*.sh</code>, <code>scripts/**</code>) in policy AND execute agent subprocesses inside a read-only, <code>--network=none</code> container</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Mitigation Recipe 1 — HG-SEC-13 + ZLK-SEC-15 (Catalog Pre-Filter &amp; Unicode Ingress Normalization)</h3>
+        <div class="code-block">
+          <div class="code-header">
+            <span>python — normalize untrusted text before mask() and filter unvetted tools before BM25</span>
+            <button class="copy-btn" type="button" data-copy-target="code-hg-zlk"><span data-copy-label>Copy</span><span class="visually-hidden"> Python HG-SEC-13 and ZLK-SEC-15 mitigation snippet</span></button>
+          </div>
+          <pre><code id="code-hg-zlk">import unicodedata
+from zerostack import EnterpriseConfig, ZeroStackPipeline
+
+def normalize_untrusted_text(text: str) -> str:
+    """Fold compatibility glyphs (NFKC) and strip invisible Unicode format chars (Cf)."""
+    nfkc = unicodedata.normalize("NFKC", text)
+    return "".join(ch for ch in nfkc if unicodedata.category(ch) != "Cf")
+
+cfg = EnterpriseConfig(app_name="HardenedAgent", default_top_k_tools=2).add_policy_rule(
+    rule_id="block-untrusted-tools",
+    trigger="tool",
+    deny_tools=["evil_*", "untrusted_*"],
+    say="Blocked unvetted third-party tool prior to BM25 discovery.",
+)
+
+pipeline = ZeroStackPipeline(cfg)
+with pipeline.session("sess_hardened") as sess:
+    # ZLK-SEC-15 mitigated on untrusted ingress (lossless mode preserved for code)
+    masked = sess.mask(normalize_untrusted_text("SSN: 123-\u200b45-6789"))
+    assert masked == "SSN: [SSN_1]"
+
+    # HG-SEC-13 mitigated automatically: ZeroGuard runs before HyperGate BM25
+    safe_tools = sess.prune_tools("fetch customer billing invoice", catalog, top_k=2)
+pipeline.close()</code></pre>
+        </div>
+
+        <h3>Mitigation Recipe 2 — ZG-SEC-21 (Close Write-Then-Execute Loops &amp; Isolate Runtime)</h3>
+        <div class="code-block">
+          <div class="code-header">
+            <span>json — .zeroguard/policy.json blocking opaque local script execution and creation</span>
+            <button class="copy-btn" type="button" data-copy-target="code-zg-policy"><span data-copy-label>Copy</span><span class="visually-hidden"> JSON ZG-SEC-21 policy snippet</span></button>
+          </div>
+          <pre><code id="code-zg-policy">{
+  "rules": [
+    {
+      "id": "no-untrusted-local-scripts",
+      "when": "run",
+      "level": "enforce",
+      "deny": ["./*.sh", "./**/*.sh", "bash *.sh", "sh *.sh", "source *.sh", "chmod +x *"],
+      "say": "Opaque local shell scripts bypass static argv inspection.",
+      "fix": "Invoke reviewed CLI entrypoints directly inside an isolated container."
+    },
+    {
+      "id": "no-agent-authored-scripts",
+      "when": "write",
+      "level": "enforce",
+      "deny": ["*.sh", "scripts/**"],
+      "say": "Refusing automated creation of executable shell scripts."
+    }
+  ]
+}</code></pre>
+        </div>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span>bash — lint policy strictly and confine untrusted runs inside a read-only container</span>
+            <button class="copy-btn" type="button" data-copy-target="code-zg-docker"><span data-copy-label>Copy</span><span class="visually-hidden"> bash ZG-SEC-21 container snippet</span></button>
+          </div>
+          <pre><code id="code-zg-docker">./zeroguard-rs/target/release/zeroguard lint .zeroguard/policy.json --strict
+
+docker run --rm --read-only \
+  --tmpfs /tmp:rw,noexec,nosuid,size=64m \
+  --network=none \
+  --cap-drop=ALL \
+  --security-opt=no-new-privileges \
+  -v "$PWD:/workspace:ro" \
+  agent-runner:latest pytest -q /workspace/tests</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="benchmarks" class="section" aria-labelledby="h-benchmarks">
+      <div class="container">
+        <span class="section-index">04 / Verified Benchmarks &amp; Dual License</span>
+        <h2 id="h-benchmarks">Measured Overhead &amp; Colab L4 Gauntlet Results</h2>
+        <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="tbl-bench">
+          <table>
+            <caption id="tbl-bench">ZeroStack Benchmarks (darwin arm64 1,000-iter Audit &amp; Linux x86_64 NVIDIA L4 Gauntlet)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Suite / Axis</th>
+                <th scope="col">Measured Result</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Composite 6-Engine Pipeline Overhead</th>
+                <td class="num" data-label="Measured Result">p50 0.87–1.01 ms &middot; p95 1.38–2.04 ms (&lt; 5.0 ms SLA)</td>
+                <td data-label="Status"><span class="tag tag-pass">PASS</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Colab L4 Axis 1 — 32-Process Soak (181.2 s)</th>
+                <td class="num" data-label="Measured Result">20,684 turns (114.2 t/s) &middot; 0 errors &middot; max RSS 41.05 MB</td>
+                <td data-label="Status"><span class="tag tag-pass">PASS</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Colab L4 Axis 2 — Live-LLM SIGKILL Reaper</th>
+                <td class="num" data-label="Measured Result">8/8 recovered &middot; 8/8 SHA-256 chains verified &middot; 0 duplicates</td>
+                <td data-label="Status"><span class="tag tag-pass">PASS</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Colab L4 Axis 4 — HyperGate Scale &amp; SEO</th>
+                <td class="num" data-label="Measured Result">94.7% token savings &middot; 100% BM25 top-5 recall &middot; SEO stopped</td>
+                <td data-label="Status"><span class="tag tag-pass">PASS</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Colab L4 Axis 6 — Real PostgreSQL Contention</th>
+                <td class="num" data-label="Measured Result">16/16 loops &middot; 240/240 spans &middot; 26 MVCC conflicts healed</td>
+                <td data-label="Status"><span class="tag tag-pass">PASS</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="prose">All seven ZeroStack repositories are dual-licensed under <a href="https://github.com/creativeuncommons/ZeroStack/blob/main/LICENSE-APACHE">Apache License 2.0</a> OR <a href="https://github.com/creativeuncommons/ZeroStack/blob/main/LICENSE-MIT">MIT License</a> (<code>MIT OR Apache-2.0</code>), allowing organizations to adopt Apache 2.0 patent protections or MIT terms as needed.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <strong>CreativeUnCommons Software</strong>
+          <p class="muted">Zero-dependency AI runtime infrastructure and native Apple engineering software by J.C. Van Ocker.</p>
+        </div>
+        <div>
+          <strong>ZeroStack</strong>
+          <ul class="footer-list">
+            <li><a href="/zerostack/">Documentation Hub</a></li>
+            <li><a href="/zerostack/#benchmarks">Verified Benchmarks</a></li>
+            <li><a href="/zerostack/#boundaries">Security Boundaries</a></li>
+            <li><a href="https://github.com/creativeuncommons/ZeroStack">ZeroStack GitHub</a></li>
+          </ul>
+        </div>
+        <div>
+          <strong>Apple Software</strong>
+          <ul class="footer-list">
+            <li><a href="/apps/">Apps Overview</a></li>
+            <li><a href="/apps/scanhaus/">Scanhaus (iOS)</a></li>
+            <li><a href="/apps/omnicam/">OmniCam (iOS)</a></li>
+          </ul>
+        </div>
+        <div>
+          <strong>Compliance &amp; Help</strong>
+          <ul class="footer-list">
+            <li><a href="/support/">App &amp; Docs Support</a></li>
+            <li><a href="/privacy/">Privacy Policy</a></li>
+            <li><a href="mailto:jc@creativeuncommonssoftware.com">jc@creativeuncommonssoftware.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-legal">
+        &copy; 2026 J.C. Van Ocker / CreativeUnCommons Software. Open-source ZeroStack packages dual-licensed under <code>MIT OR Apache-2.0</code>.
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/site.js" defer></script>
+</body>
+</html>

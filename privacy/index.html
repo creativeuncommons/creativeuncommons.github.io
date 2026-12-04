@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Privacy Policy | CreativeUnCommons Software</title>
+  <meta name="description" content="Official Privacy Policy for CreativeUnCommons Software, Scanhaus (iOS), and OmniCam (iOS &amp; iPadOS).">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-brand" href="/">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="12" height="12" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M5 8H11M8 5V11" stroke="currentColor" stroke-width="1.6"/>
+          </svg>
+        </span>
+        <span>CreativeUnCommons Software</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="primary-nav" hidden>Menu</button>
+        <ul id="primary-nav" class="nav-list" data-nav-list>
+          <li><a href="/">Home</a></li>
+          <li><a href="/zerostack/">ZeroStack &amp; Docs</a></li>
+          <li><a href="/apps/">Apple Apps</a></li>
+          <li><a href="/support/">Support</a></li>
+          <li><a href="/privacy/" aria-current="page">Privacy</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <section class="hero-sub">
+      <div class="container">
+        <span class="section-index">Legal &amp; App Store Compliance // Effective December 4, 2026</span>
+        <h1>Privacy Policy</h1>
+        <p class="lead">CreativeUnCommons Software (operated by J.C. Van Ocker) builds local-first developer tools and iOS software. We never sell user data and we do not embed third-party advertising trackers in our website or Apple applications.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="h-priv-web">
+      <div class="container">
+        <span class="section-index">01 / Website Policy</span>
+        <h2 id="h-priv-web">creativeuncommonssoftware.com Static Website</h2>
+        <p class="prose">This website sets zero analytics cookies, sets zero tracking pixels, and collects zero personal accounts or behavioral profiles. Static web typography stylesheets are loaded from Google Fonts with standard browser HTTPS requests. When you email <a href="mailto:jc@creativeuncommonssoftware.com">jc@creativeuncommonssoftware.com</a> for support, your message is used solely to answer your inquiry.</p>
+      </div>
+    </section>
+
+    <section id="scanhaus" class="section" aria-labelledby="h-priv-scanhaus">
+      <div class="container">
+        <span class="section-index">02 / Scanhaus (iOS)</span>
+        <h2 id="h-priv-scanhaus">Scanhaus Privacy Disclosures</h2>
+        <p class="prose">Scanhaus processes LiDAR depth streams, RoomPlan geometry, and 3D mesh reconstruction locally on your iPhone or iPad. Raw room scans stay under your control on your device and in files you explicitly export.</p>
+        <ul class="prose">
+          <li><strong>Camera &amp; LiDAR (<code>NSCameraUsageDescription</code>):</strong> Used strictly to capture imagery and depth frames for on-device 3D reconstruction and RoomPlan scanning.</li>
+          <li><strong>When-In-Use Location (<code>NSLocationWhenInUseUsageDescription</code>):</strong> Used only while actively scanning if you choose to geotag property scans for listing documentation.</li>
+          <li><strong>Photo Library Add-Only (<code>NSPhotoLibraryAddUsageDescription</code>):</strong> Used only to save exported floor plan images or renders into your Photo Library when initiated by you.</li>
+          <li><strong>Microphone &amp; Speech Recognition (optional hands-free controls):</strong> Used solely when voice scan controls are invoked so you can operate captures hands-free.</li>
+          <li><strong>Purchases &amp; Entitlements:</strong> Subscriptions are processed exclusively by Apple App Store (StoreKit 2). Verified entitlement tokens are stored locally in the iOS Keychain so offline scans work reliably.</li>
+          <li><strong>No Advertising Tracking:</strong> Scanhaus does not use third-party ad networks or cross-app tracking.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="omnicam" class="section" aria-labelledby="h-priv-omnicam">
+      <div class="container">
+        <span class="section-index">03 / OmniCam (iOS &amp; iPadOS)</span>
+        <h2 id="h-priv-omnicam">OmniCam Privacy Disclosures</h2>
+        <p class="prose">Per Apple's <code>PrivacyInfo.xcprivacy</code> contract, OmniCam declares <strong><code>NSPrivacyTracking = false</code></strong> and contains zero third-party ad SDKs. Recorded wide and vertical videos are processed on-device and stored strictly in local storage, your Photo Library, or your connected USB-C SSD—never uploaded to CreativeUnCommons servers.</p>
+        <ul class="prose">
+          <li><strong>Camera &amp; Microphone (<code>NSCameraUsageDescription</code>, <code>NSMicrophoneUsageDescription</code>):</strong> Used solely to film simultaneous wide and vertical video and record synchronized internal or USB audio.</li>
+          <li><strong>Photo Library Add-Only (<code>NSPhotoLibraryAddUsageDescription</code>):</strong> Used solely to save finished exports into your Photo Library; OmniCam does not request read access to unrelated existing photos.</li>
+          <li><strong>Local Network &amp; Bonjour <code>_omnicam-mon._tcp</code> (<code>NSLocalNetworkUsageDescription</code>):</strong> Used exclusively for live streaming to destinations you configure and for serving the PIN-protected Desktop Confidence Monitor preview strictly inside your local Wi-Fi network.</li>
+          <li><strong>Non-Linked Stability Diagnostics:</strong> Anonymous, non-user-linked crash data, thermal/performance metrics, other diagnostic logs, and anonymized product-interaction telemetry may be collected solely to maintain app stability and thermal reliability across hardware tiers—never linked to your identity and never used for tracking.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="h-priv-contact">
+      <div class="container">
+        <span class="section-index">04 / Rights &amp; Contact</span>
+        <h2 id="h-priv-contact">Data Deletion &amp; Privacy Questions</h2>
+        <p class="prose">Media and scan exports stored locally can be deleted anytime inside the app, Photo Library, or Files app. For privacy inquiries or deletion requests regarding support correspondence, email <a href="mailto:jc@creativeuncommonssoftware.com">jc@creativeuncommonssoftware.com</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <strong>CreativeUnCommons Software</strong>
+          <p class="muted">Zero-dependency AI runtime infrastructure and native Apple engineering software by J.C. Van Ocker.</p>
+        </div>
+        <div>
+          <strong>ZeroStack</strong>
+          <ul class="footer-list">
+            <li><a href="/zerostack/">Documentation Hub</a></li>
+            <li><a href="/zerostack/#benchmarks">Verified Benchmarks</a></li>
+            <li><a href="/zerostack/#boundaries">Security Boundaries</a></li>
+            <li><a href="https://github.com/creativeuncommons/ZeroStack">ZeroStack GitHub</a></li>
+          </ul>
+        </div>
+        <div>
+          <strong>Apple Software</strong>
+          <ul class="footer-list">
+            <li><a href="/apps/">Apps Overview</a></li>
+            <li><a href="/apps/scanhaus/">Scanhaus (iOS)</a></li>
+            <li><a href="/apps/omnicam/">OmniCam (iOS)</a></li>
+          </ul>
+        </div>
+        <div>
+          <strong>Compliance &amp; Help</strong>
+          <ul class="footer-list">
+            <li><a href="/support/">App &amp; Docs Support</a></li>
+            <li><a href="/privacy/">Privacy Policy</a></li>
+            <li><a href="mailto:jc@creativeuncommonssoftware.com">jc@creativeuncommonssoftware.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-legal">
+        &copy; 2026 J.C. Van Ocker / CreativeUnCommons Software.
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/site.js" defer></script>
+</body>
+</html>

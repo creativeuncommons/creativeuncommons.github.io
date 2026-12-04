@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>CreativeUnCommons Software — Deterministic AI Infrastructure &amp; Apple Software</title>
+  <meta name="description" content="CreativeUnCommons Software builds ZeroStack zero-dependency agent runtime libraries (MIT OR Apache-2.0) and native Apple iOS engineering tools including Scanhaus and OmniCam.">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-brand" href="/">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="12" height="12" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M5 8H11M8 5V11" stroke="currentColor" stroke-width="1.6"/>
+          </svg>
+        </span>
+        <span>CreativeUnCommons Software</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="primary-nav" hidden>Menu</button>
+        <ul id="primary-nav" class="nav-list" data-nav-list>
+          <li><a href="/" aria-current="page">Home</a></li>
+          <li><a href="/zerostack/">ZeroStack &amp; Docs</a></li>
+          <li><a href="/apps/">Apple Apps</a></li>
+          <li><a href="/support/">Support</a></li>
+          <li><a href="/privacy/">Privacy</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <section class="hero">
+      <div class="container">
+        <span class="section-index">Studio Architecture // Zero-Dependency Engineering</span>
+        <h1>Deterministic AI Runtime &amp; Native Apple Software</h1>
+        <p class="lead">CreativeUnCommons Software builds zero-dependency open-source agent infrastructure under the <strong>ZeroStack</strong> suite (<code>MIT OR Apache-2.0</code>) alongside hardware-calibrated iOS applications engineered in Swift 6.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="/zerostack/">Explore ZeroStack Docs</a>
+          <a class="btn btn-secondary" href="/apps/">View Apple Software</a>
+          <a class="btn btn-secondary" href="https://github.com/creativeuncommons/ZeroStack">GitHub Organization</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="sec-zerostack">
+      <div class="container">
+        <span class="section-index">01 / Open-Source Infrastructure</span>
+        <h2 id="sec-zerostack">The ZeroStack Six-Engine Architecture</h2>
+        <p class="prose">Every pillar ships as a self-contained pure Python Standard Library core (<code>0</code> external dependencies) paired with native Rust binaries/crates, verified at <strong>&lt; 2.1 ms</strong> composite p95 turn overhead across all six engines.</p>
+
+        <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="tbl-pillars">
+          <table>
+            <caption id="tbl-pillars">ZeroStack &amp; Standalone Pillar Catalog (MIT OR Apache-2.0)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Package</th>
+                <th scope="col">Role</th>
+                <th scope="col">Verified Speed</th>
+                <th scope="col">How-To &amp; Docs</th>
+                <th scope="col">Source Repo</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><strong>ZeroStack</strong></th>
+                <td data-label="Role">Unified runtime pipeline, 3-tier SQLite WAL / PostgreSQL persistence &amp; cross-pillar defense</td>
+                <td class="num" data-label="Verified Speed">0.85–1.01 ms p50</td>
+                <td data-label="How-To &amp; Docs"><a href="/zerostack/#quickstart">Quickstart &amp; Boundaries</a></td>
+                <td data-label="Source Repo"><a href="https://github.com/creativeuncommons/ZeroStack">GitHub<span class="visually-hidden"> (ZeroStack)</span></a></td>
+              </tr>
+              <tr>
+                <th scope="row"><strong>ZeroMCP</strong></th>
+                <td data-label="Role">JSON-RPC 2.0 MCP server/client across Python, TypeScript, Rust &amp; WASI</td>
+                <td class="num" data-label="Verified Speed">7.9 µs dispatch p50</td>
+                <td data-label="How-To &amp; Docs"><a href="/zerostack/#zeromcp">Usage Guide<span class="visually-hidden"> (ZeroMCP)</span></a></td>
+                <td data-label="Source Repo"><a href="https://github.com/creativeuncommons/ZeroMCP">GitHub<span class="visually-hidden"> (ZeroMCP)</span></a></td>
+              </tr>
+              <tr>
+                <th scope="row"><strong>HyperGate</strong></th>
+                <td data-label="Role">BM25 tool discovery pruning, routing &amp; runaway loop cost circuit breaker</td>
+                <td class="num" data-label="Verified Speed">0.142 ms / 500 tools</td>
+                <td data-label="How-To &amp; Docs"><a href="/zerostack/#hypergate">Pruning &amp; HG-SEC-13</a></td>
+                <td data-label="Source Repo"><a href="https://github.com/creativeuncommons/HyperGate">GitHub<span class="visually-hidden"> (HyperGate)</span></a></td>
+              </tr>
+              <tr>
+                <th scope="row"><strong>ZeroLeak</strong></th>
+                <td data-label="Role">Ephemeral RAM vault reversible PII &amp; secrets de-identification firewall</td>
+                <td class="num" data-label="Verified Speed">64.3 µs mask p50</td>
+                <td data-label="How-To &amp; Docs"><a href="/zerostack/#zeroleak">PII &amp; ZLK-SEC-15</a></td>
+                <td data-label="Source Repo"><a href="https://github.com/creativeuncommons/ZeroLeak">GitHub<span class="visually-hidden"> (ZeroLeak)</span></a></td>
+              </tr>
+              <tr>
+                <th scope="row"><strong>ZeroLoop</strong></th>
+                <td data-label="Role">Commit-before-step SHA-256 hash-chained durable WAL state machine</td>
+                <td class="num" data-label="Verified Speed">0.39–0.56 ms commit</td>
+                <td data-label="How-To &amp; Docs"><a href="/zerostack/#zeroloop">Crash Recovery<span class="visually-hidden"> (ZeroLoop)</span></a></td>
+                <td data-label="Source Repo"><a href="https://github.com/creativeuncommons/ZeroLoop">GitHub<span class="visually-hidden"> (ZeroLoop)</span></a></td>
+              </tr>
+              <tr>
+                <th scope="row"><strong>AgentTrace</strong></th>
+                <td data-label="Role">W3C traceparent lineage &amp; async single-writer OTLP span telemetry</td>
+                <td class="num" data-label="Verified Speed">21.9 µs span p50</td>
+                <td data-label="How-To &amp; Docs"><a href="/zerostack/#agenttrace">Telemetry Setup<span class="visually-hidden"> (AgentTrace)</span></a></td>
+                <td data-label="Source Repo"><a href="https://github.com/creativeuncommons/AgentTrace">GitHub<span class="visually-hidden"> (AgentTrace)</span></a></td>
+              </tr>
+              <tr>
+                <th scope="row"><strong>ZeroGuard</strong></th>
+                <td data-label="Role">Pre-execution shell argv lexer, <code>AGENTS.md</code> linter &amp; egress policy gate</td>
+                <td class="num" data-label="Verified Speed">21.8 µs / 3.6 ms Rust</td>
+                <td data-label="How-To &amp; Docs"><a href="/zerostack/#zeroguard">Policies &amp; ZG-SEC-21</a></td>
+                <td data-label="Source Repo"><a href="https://github.com/creativeuncommons/ZeroGuard">GitHub<span class="visually-hidden"> (ZeroGuard)</span></a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="sec-apple">
+      <div class="container">
+        <span class="section-index">02 / Apple Platforms (iOS &amp; iPadOS)</span>
+        <h2 id="sec-apple">Native Apple Software</h2>
+        <p class="prose">Purpose-built iOS and iPadOS utilities engineered with Swift 6 strict concurrency, on-device sensor pipelines, and transparent privacy guarantees.</p>
+
+        <div class="grid-2">
+          <article class="card">
+            <div>
+              <span class="card-meta">iOS LiDAR &amp; RoomPlan // Coming Soon</span>
+              <h3>Scanhaus</h3>
+              <p>On-device spatial capture for real estate professionals, appraisers, and brokers. Combines semantic RoomPlan layouts, LiDAR surface reconstruction, and drift-proof patch scanning into floor plans and 3D meshes (<code>.usdz</code>, <code>.glb</code>, <code>.obj</code>).</p>
+            </div>
+            <div class="card-footer">
+              <a href="/apps/scanhaus/">Product Overview<span class="visually-hidden"> — Scanhaus</span></a>
+              <a href="/support/#scanhaus">Support<span class="visually-hidden"> — Scanhaus</span></a>
+              <a href="/privacy/#scanhaus">Privacy Policy<span class="visually-hidden"> — Scanhaus</span></a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <span class="card-meta">iOS 26 &amp; iPadOS 26 Video // Coming Soon</span>
+              <h3>OmniCam</h3>
+              <p>Single-take dual-aspect creator camera recording simultaneous watermark-free wide (<code>16:9</code>) and vertical (<code>9:16</code>) video files, paired with AI vertical subject framing, social safe zones, and a zero-download LAN browser Confidence Monitor.</p>
+            </div>
+            <div class="card-footer">
+              <a href="/apps/omnicam/">Product Overview<span class="visually-hidden"> — OmniCam</span></a>
+              <a href="/support/#omnicam">Support<span class="visually-hidden"> — OmniCam</span></a>
+              <a href="/privacy/#omnicam">Privacy Policy<span class="visually-hidden"> — OmniCam</span></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="sec-proof">
+      <div class="container">
+        <span class="section-index">03 / Empirical Verification</span>
+        <h2 id="sec-proof">Measured Production Guarantees</h2>
+        <p class="prose">Validated locally on Apple Silicon (<code>macOS arm64</code>), cross-platform GitHub Actions CI (Ubuntu &amp; Windows, Python 3.10–3.12 + Rust), and a live 6-axis Linux <code>x86_64</code> / NVIDIA L4 gauntlet backed by real PostgreSQL and local LLM inference.</p>
+
+        <dl class="spec-list">
+          <div>
+            <dt>Python Runtime Dependencies</dt>
+            <dd>0 external packages (100% stdlib verified)</dd>
+          </div>
+          <div>
+            <dt>Sustained 32-Process Soak</dt>
+            <dd>20,684 live turns &middot; 0 errors &middot; 0 PII disk leaks</dd>
+          </div>
+          <div>
+            <dt>SIGKILL Mid-Flight Recovery</dt>
+            <dd>8/8 loops recovered &middot; 8/8 SHA-256 hash chains verified</dd>
+          </div>
+          <div>
+            <dt>Adversarial Security Probes</dt>
+            <dd>81/84 blocked + 3 documented boundary mitigations</dd>
+          </div>
+        </dl>
+
+        <div class="actions">
+          <a class="btn btn-primary" href="/zerostack/#boundaries">Read Security Boundary Mitigations</a>
+          <a class="btn btn-secondary" href="/support/">Contact Support</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <strong>CreativeUnCommons Software</strong>
+          <p class="muted">Zero-dependency AI runtime infrastructure and native Apple engineering software by J.C. Van Ocker.</p>
+        </div>
+        <div>
+          <strong>ZeroStack</strong>
+          <ul class="footer-list">
+            <li><a href="/zerostack/">Documentation Hub</a></li>
+            <li><a href="/zerostack/#benchmarks">Verified Benchmarks</a></li>
+            <li><a href="/zerostack/#boundaries">Security Boundaries</a></li>
+            <li><a href="https://github.com/creativeuncommons/ZeroStack">ZeroStack GitHub</a></li>
+          </ul>
+        </div>
+        <div>
+          <strong>Apple Software</strong>
+          <ul class="footer-list">
+            <li><a href="/apps/">Apps Overview</a></li>
+            <li><a href="/apps/scanhaus/">Scanhaus (iOS)</a></li>
+            <li><a href="/apps/omnicam/">OmniCam (iOS)</a></li>
+          </ul>
+        </div>
+        <div>
+          <strong>Compliance &amp; Help</strong>
+          <ul class="footer-list">
+            <li><a href="/support/">App &amp; Docs Support</a></li>
+            <li><a href="/privacy/">Privacy Policy</a></li>
+            <li><a href="mailto:jc@creativeuncommonssoftware.com">jc@creativeuncommonssoftware.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-legal">
+        &copy; 2026 J.C. Van Ocker / CreativeUnCommons Software. Open-source ZeroStack packages dual-licensed under <code>MIT OR Apache-2.0</code>.
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/site.js" defer></script>
+</body>
+</html>
