@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout site files
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Enforce Agent Discoverability & SEO Gate
         run: python3 scripts/site_discoverability_check.py --strict
       - name: Stage public artifact (exclude scripts and internal markdown)
@@ -35,9 +35,9 @@ jobs:
           cp support/index.html _site/support/
           cp privacy/index.html _site/privacy/
       - name: Setup GitHub Pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
       - name: Upload static artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: "_site"
 
@@ -50,4 +50,4 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
