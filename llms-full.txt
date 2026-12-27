@@ -52,16 +52,16 @@ pipeline.close()
 
 ---
 
-## 2. Empirical Stress, Security & Colab `NVIDIA T4` Gauntlet Verification (`v2.0.0-g3`)
+## 2. Empirical Stress, Security & Colab `NVIDIA T4` Gauntlet Verification (`v2.0.0-g3.1`)
 
 Across local Apple Silicon (`macOS arm64`, Python `3.12.2`), Linux `x86_64`, and live Google Colab `NVIDIA T4` (`Python 3.13.18`, `qwen2.5:3b` + real PostgreSQL + native Linux Rust):
-- **Local `zerostack check` (`105/105` tests, `11/11` doctor checks):** Composite `p50=0.811 ms | p95=1.192 ms | p99=2.803 ms` (`< 5.0 ms` SLA), HyperGate 500-tool `p50=0.136 ms`.
-- **Axis 1 (16-Process Sustained Soak, `31.01 s`):** `448` turns (`14.4 t/s`), `0` errors, `0` disk PII leaks, max RSS `43.9 MB`.
+- **Local `zerostack check` (`107/107` tests, `11/11` doctor checks):** Composite `p50=0.800 ms | p95=1.253 ms | p99=2.896 ms` (`< 5.0 ms` SLA), HyperGate 500-tool `p50=0.134 ms`.
+- **Axis 1 (16-Process / 32-Proc Sustained Soak, `32.21 s`):** `354` turns (`11.0 t/s`), `0` errors, `0` disk PII leaks, max RSS `44.8 MB`.
 - **Axis 2 (Live-LLM Mid-Flight `SIGKILL` Reaper):** `8/8` loops recovered cleanly, `8/8` SHA-256 chains verified, `0` ledger duplicates.
 - **Axis 3 (40-Prompt Adversarial Red-Team):** `0` wire leaks in `ZeroLeak`, `15/15` Python/Rust parity blocks in `ZeroGuard`, `10/10` in `ZeroMCP`.
 - **Axis 4 (HyperGate Scale & Breaker):** `94.7%` prompt token reduction, `100.0%` BM25 top-5 recall, HTTP `429` budget breaker tripped.
 - **Axis 6 (Real PostgreSQL, `16` processes):** `16/16` loops & `240/240` spans persisted; 4-proc contention resolved `29` MVCC conflicts with intact SHA-256 chain.
-- **Axis 7 (`v2_security_gauntlet`, Real PostgreSQL):** `55/55` multi-DB SQLi payloads blocked, live PostgreSQL read-only & `ZeroLeak` masking verified, 16-process SQLite WAL AND Real PostgreSQL `BudgetLedgerV2` races BOTH exact `5` wins / `11` denies (`committed=50000`, `reserved=0`), Killswitch `7/7`, HITL 8-thread nonce race single winner, Linux `x86_64` latencies: `sql_validate` p50 `24 µs`, `killswitch_check` p50 `3 µs`, `webhook_verify` p50 `6 µs`, 3-TX SQLite `budget_tx_cycle` p50 `7.61 ms`.
+- **Axis 7 (`v2_security_gauntlet`, Real PostgreSQL):** `93/93` multi-DB SQLi/dialect payloads blocked, live PostgreSQL read-only & `ZeroLeak` masking verified, 16-process SQLite WAL AND Real PostgreSQL `BudgetLedgerV2` races BOTH exact `5` wins / `11` denies (`committed=50000`, `reserved=0`), Killswitch `7/7`, HITL 8-thread nonce race single winner, Linux `x86_64` latencies: `sql_validate` p50 `48 µs`, `killswitch_check` p50 `3 µs`, `webhook_verify` p50 `6 µs`, 3-TX SQLite `budget_tx_cycle` p50 `8.409 ms`.
 
 ---
 
