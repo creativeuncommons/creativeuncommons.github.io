@@ -442,12 +442,12 @@ docker run --rm --read-only \
               </tr>
               <tr>
                 <th scope="row">Tier 3 — Concurrency Saturation (1 / 8 / 32 workers)</th>
-                <td class="num" data-label="Measured Result">Local 32w 54,446.3 ops/s &middot; SQLite WAL coord 8w 78.8 ops/s &middot; 0 errors &middot; exact balance conservation</td>
+                <td class="num" data-label="Measured Result">Local 32w 60,141.4 ops/s &middot; SQLite WAL coord 8w 81.3 ops/s &middot; 0 errors &middot; exact balance conservation</td>
                 <td data-label="Status"><span class="tag tag-pass">PASS</span></td>
               </tr>
               <tr>
-                <th scope="row">Colab T4 Axis 1 — 32-Process Soak (31.99 s)</th>
-                <td class="num" data-label="Measured Result">363 turns (11.3 t/s) &middot; 0 errors &middot; max RSS 44.81 MB &middot; 0 disk leaks</td>
+                <th scope="row">Colab T4 Axis 1 — 32-Process Soak (33.05 s)</th>
+                <td class="num" data-label="Measured Result">348 turns (10.5 t/s) &middot; 0 errors &middot; max RSS 40.39 MB &middot; 0 disk leaks</td>
                 <td data-label="Status"><span class="tag tag-pass">PASS</span></td>
               </tr>
               <tr>
@@ -462,12 +462,12 @@ docker run --rm --read-only \
               </tr>
               <tr>
                 <th scope="row">Colab T4 Axis 6 — Real PostgreSQL Contention</th>
-                <td class="num" data-label="Measured Result">16/16 loops &middot; 240/240 spans &middot; 28 MVCC conflicts healed</td>
+                <td class="num" data-label="Measured Result">16/16 loops &middot; 240/240 spans &middot; 26 MVCC conflicts healed</td>
                 <td data-label="Status"><span class="tag tag-pass">PASS</span></td>
               </tr>
               <tr>
-                <th scope="row">Colab T4 Axis 7 — v2.0.0 GA Security &amp; Multi-DB Gauntlet (9/9)</th>
-                <td class="num" data-label="Measured Result">93/93 SQLi blocked &middot; live PG RO &amp; ZeroLeak ok &middot; 16-proc SQLite+PG budget race exact 5/11 &middot; v8 outbox/OTLP/eval/AST PASS &middot; v9 init/ARB/claims/migrate/SIGKILL PASS &middot; SQL validate p50 48 &mu;s &middot; Killswitch p50 3 &mu;s &middot; Webhook p50 6 &mu;s</td>
+                <th scope="row">Colab T4 Axis 7 — v2.0.0 GA Security &amp; Multi-DB Gauntlet (10/10)</th>
+                <td class="num" data-label="Measured Result">93/93 SQLi blocked &middot; live PG RO &amp; ZeroLeak ok &middot; 16-proc SQLite+PG budget race exact 5/11 &middot; v8 outbox/OTLP/eval/AST PASS &middot; v9 init/ARB/claims/migrate/SIGKILL PASS &middot; v10 gateway/SSE/setup PASS &middot; SQL validate p50 49 &mu;s &middot; Killswitch p50 3 &mu;s &middot; Webhook p50 9 &mu;s</td>
                 <td data-label="Status"><span class="tag tag-pass">PASS</span></td>
               </tr>
             </tbody>
@@ -482,7 +482,7 @@ docker run --rm --read-only \
       <div class="container">
         <span class="section-index">05 / Harness Integrations &amp; Enterprise Readiness</span>
         <h2 id="h-harnesses">Commercial &amp; Open-Source Harness Support</h2>
-        <p class="prose">Copy-paste integration guides live in <a href="https://github.com/creativeuncommons/ZeroStack/blob/main/docs/HARNESS_INTEGRATIONS.md">docs/HARNESS_INTEGRATIONS.md</a>. Enterprise Architecture Review Board (ARB) teams can start with <a href="https://github.com/creativeuncommons/ZeroStack/blob/main/docs/v2/ARB_STARTER_KIT.md">docs/v2/ARB_STARTER_KIT.md</a> and <a href="https://github.com/creativeuncommons/ZeroStack/blob/main/SECURITY.md">SECURITY.md</a>.</p>
+        <p class="prose">Copy-paste integration guides live in <a href="https://github.com/creativeuncommons/ZeroStack/blob/main/docs/HARNESS_INTEGRATIONS.md">docs/HARNESS_INTEGRATIONS.md</a>. Start the turnkey pinned SSE loopback gateway with <code>zerostack gateway serve</code>, scaffold hook configs via the Python CLI (<code>zerostack guard setup</code>), and deploy with <a href="https://github.com/creativeuncommons/ZeroStack/tree/main/deploy">deploy/</a> (Dockerfile, Compose, Helm + NetworkPolicy, Windows setup) and <a href="https://github.com/creativeuncommons/ZeroStack/blob/main/docs/v2/CLOUD_IDENTITY_AND_PRIVATELINK.md">Cloud Identity &amp; PrivateLink recipes</a>. Enterprise Architecture Review Board (ARB) teams can start with <a href="https://github.com/creativeuncommons/ZeroStack/blob/main/docs/v2/ARB_STARTER_KIT.md">docs/v2/ARB_STARTER_KIT.md</a> and <a href="https://github.com/creativeuncommons/ZeroStack/blob/main/SECURITY.md">SECURITY.md</a>.</p>
         <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="tbl-harnesses">
           <table>
             <caption id="tbl-harnesses">Supported Coding Harnesses, MCP Clients, and Agent Frameworks</caption>
