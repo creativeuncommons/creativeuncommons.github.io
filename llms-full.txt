@@ -22,12 +22,30 @@
 6. **AgentTrace (`https://github.com/creativeuncommons/AgentTrace`)** — W3C `traceparent` lineage and single-writer async WAL batching OTLP span recorder (`21.9 µs` p50 span lifecycle, `240/240` PostgreSQL spans verified under 16-process load).
 7. **ZeroGuard (`https://github.com/creativeuncommons/ZeroGuard`)** — Pre-execution shell argv lexer unwrapping `sh -c`, `eval`, `$()`, `env`, and `sudo`, markdown rule linter (`AGENTS.md`/`SKILL.md`), and masked PII surrogate egress blocking (`21.8 µs` Python / `3.6 ms` Rust CLI binary).
 
-### Quickstart (Zero External Dependencies)
+### Quickstart (`v2.0.0` GA — 3-Command Initiation or Pick 1–2 Packages)
 ```bash
 git clone --recursive https://github.com/creativeuncommons/ZeroStack.git
 cd ZeroStack
-python3 scripts/zerostack-check --audit
+
+# 1. Verify host readiness, AST-checked zero 3rd-party Python deps & SQLite WAL-reset status
+python3 -m zerostack.cli doctor --json
+
+# 2. Scaffold secret-free 0o600 enterprise configs (maturity level 0, 1, 2, or 3)
+python3 -m zerostack.cli init --level 0 --dir ./zerostack-config --json
+
+# 3. Generate a 7-state Architecture Review Board (ARB) evidence report
+python3 -m zerostack.cli arb-report --profile "Solo/Local" --config-dir ./zerostack-config --format markdown
+
+# Day-2 ops: SQLite v1.1->v2.0 migration, golden eval CI gate, full conformance check
+python3 -m zerostack.cli migrate upgrade --db ./state/zerostack.db --single-coordinator --json
+python3 -m zerostack.cli eval run --suite ./evals/golden.json --junit-xml ./evals/junit.xml
+python3 scripts/zerostack-check
 ```
+
+Standalone 1-to-2 package adoption (no full suite required):
+- **ZeroGuard alone** (`zeroguard-py/cli.py lint AGENTS.md`, `killswitch_v2.py`, `sandbox_v2.py`) or **ZeroLeak + ZeroGuard** (Unicode 15.0.0 `ThreeRepMasker` + surrogate egress block).
+- **ZeroMCP + HyperGate** (`ToolRegistry`, read-only `EnterpriseSQLConnector`, BM25 `ToolPruner`, `BudgetLedgerV2`, private dual-protocol gateway).
+- **ZeroLoop + AgentTrace** (`DurableLoop`, `AuditOutboxV2` w/ `ERASURE_TOMBSTONE`, `OTLPHTTPExporterV2`).
 
 ```python
 from zerostack import EnterpriseConfig, ZeroStackPipeline

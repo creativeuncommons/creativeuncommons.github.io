@@ -156,17 +156,70 @@
     <section id="quickstart" class="section" aria-labelledby="h-quickstart">
       <div class="container">
         <span class="section-index">01 / Installation &amp; Turnkey Runtime</span>
-        <h2 id="h-quickstart">Quickstart: Clone, Verify &amp; Run</h2>
-        <p class="prose">Clone <code>ZeroStack</code> recursively to pull all six pillar submodules, verify every environment check locally, and initialize a unified hardened session in four lines of Python.</p>
+        <h2 id="h-quickstart">Quickstart: 3-Command <code>v2.0.0</code> Initiation</h2>
+        <p class="prose">Clone <code>ZeroStack</code> recursively for the full enterprise control plane — or jump straight to <a href="#pillars">Section 02</a> to use just <strong>1 or 2 packages standalone</strong> with zero suite lock-in.</p>
 
         <div class="code-block">
           <div class="code-header">
-            <span>bash — clone and run pre-flight audit</span>
-            <button class="copy-btn" type="button" data-copy-target="code-clone"><span data-copy-label>Copy</span><span class="visually-hidden"> bash clone command</span></button>
+            <span>bash — clone, verify host, scaffold maturity level 0..3 &amp; generate ARB report</span>
+            <button class="copy-btn" type="button" data-copy-target="code-clone"><span data-copy-label>Copy</span><span class="visually-hidden"> bash ZeroStack v2.0.0 initiation commands</span></button>
           </div>
           <pre><code id="code-clone">git clone --recursive https://github.com/creativeuncommons/ZeroStack.git
 cd ZeroStack
-python3 scripts/zerostack-check --audit</code></pre>
+
+# 1. Verify host readiness, AST-checked zero 3rd-party Python deps &amp; SQLite WAL-reset status
+python3 -m zerostack.cli doctor --json
+
+# 2. Scaffold secret-free 0o600 enterprise configs (level 0, 1, 2, or 3)
+python3 -m zerostack.cli init --level 0 --dir ./zerostack-config --json
+
+# 3. Generate a 7-state Architecture Review Board (ARB) evidence report
+python3 -m zerostack.cli arb-report --profile "Solo/Local" --config-dir ./zerostack-config --format markdown</code></pre>
+        </div>
+
+        <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="tbl-levels">
+          <table>
+            <caption id="tbl-levels">Graduated Maturity Ladder (<code>zerostack init --level 0..3</code>, All <code>${ENV_VAR}</code> Placeholders)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Level</th>
+                <th scope="col">Generated Configs (<code>0o600</code>, RFC 8785 Manifest)</th>
+                <th scope="col">Key Control Defaults</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><code>0</code></th>
+                <td data-label="Generated Configs"><code>policy.json</code>, <code>models.json</code>, <code>retention_policy.json</code></td>
+                <td data-label="Key Control Defaults">Loopback-only gateway, <code>store=false</code></td>
+              </tr>
+              <tr>
+                <th scope="row"><code>1</code></th>
+                <td data-label="Generated Configs">Adds <code>egress_policy.json</code>, <code>registry.lock.json</code>, <code>identity_profile.json</code></td>
+                <td data-label="Key Control Defaults">Default-deny egress, <code>SENSITIVE_READ</code>, <code>absent_groups_means_empty=false</code></td>
+              </tr>
+              <tr>
+                <th scope="row"><code>2</code></th>
+                <td data-label="Generated Configs">Adds <code>hitl_policy.json</code>, <code>budget_policy.json</code></td>
+                <td data-label="Key Control Defaults"><code>dry_run=true</code>, 14-day burn-in, SoD enforced, micro-dollar ceilings</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>3</code></th>
+                <td data-label="Generated Configs">Adds <code>otel-collector-zerostack-v2.yaml</code>, <code>sandbox_profile.json</code>, <code>webhook_policy.json</code></td>
+                <td data-label="Key Control Defaults">Loopback OTel, <code>--network=none --read-only</code>, signed webhooks</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span>bash — Day-2 ops: SQLite v1.1&rarr;v2.0 migration, golden eval CI gate &amp; conformance check</span>
+            <button class="copy-btn" type="button" data-copy-target="code-day2"><span data-copy-label>Copy</span><span class="visually-hidden"> bash ZeroStack day-2 ops commands</span></button>
+          </div>
+          <pre><code id="code-day2">python3 -m zerostack.cli migrate upgrade --db ./state/zerostack.db --single-coordinator --json
+python3 -m zerostack.cli eval run --suite ./evals/golden.json --junit-xml ./evals/junit.xml
+python3 scripts/zerostack-check</code></pre>
         </div>
 
         <div class="code-block">
@@ -200,42 +253,42 @@ pipeline.close()</code></pre>
     <section class="section" aria-labelledby="h-pillars">
       <div class="container">
         <span class="section-index">02 / Standalone Pillar How-To Guides</span>
-        <h2 id="h-pillars">Use All Six Together — or Any Pillar Standalone</h2>
-        <p class="prose">Each repository runs standalone with zero third-party Python dependencies. Full deep-dive specifications live inside each upstream repo.</p>
+        <h2 id="h-pillars">Use All Six Together — or Just 1 or 2 Standalone</h2>
+        <p class="prose">Only need PII masking or coding-agent guardrails? Every repository runs completely independently with zero third-party Python dependencies. Common 2-package pairings: <strong>ZeroLeak + ZeroGuard</strong> (privacy + egress firewall), <strong>ZeroMCP + HyperGate</strong> (read-only SQL/MCP + BM25 pruning), and <strong>ZeroLoop + AgentTrace</strong> (durable audit outbox + OTLP export).</p>
 
         <article id="zeromcp" class="callout">
-          <h3>ZeroMCP — Raw JSON-RPC 2.0 MCP Core &amp; Capability Scopes</h3>
-          <p>Runs Spec <code>2024-11-05</code> over <code>stdio</code> across Python, TypeScript, Rust, and WebAssembly with bounded <code>10 MiB</code> framing, negation capability scopes (<code>!tools:*</code>), and integer-overflow math guards.</p>
+          <h3>ZeroMCP — Raw JSON-RPC 2.0 MCP Core, ToolRegistry &amp; Read-Only SQL</h3>
+          <p>Runs Spec <code>2024-11-05</code> over <code>stdio</code> across Python, TypeScript, Rust, and WebAssembly with bounded <code>10 MiB</code> framing, negation capability scopes (<code>!tools:*</code>), and standalone <code>v2.0.0</code> <code>ToolRegistry</code> (RFC 8785 pinning), multi-dialect read-only <code>EnterpriseSQLConnector</code>, and <code>ReadOnlyGitConnector</code>.</p>
           <p><a href="https://github.com/creativeuncommons/ZeroMCP">GitHub Repository<span class="visually-hidden"> (ZeroMCP)</span></a> &middot; <a href="https://github.com/creativeuncommons/ZeroMCP/blob/main/USAGE.md">USAGE.md<span class="visually-hidden"> (ZeroMCP)</span></a> &middot; <a href="https://github.com/creativeuncommons/ZeroMCP/blob/main/SPECIFICATION.md">SPECIFICATION.md<span class="visually-hidden"> (ZeroMCP)</span></a></p>
         </article>
 
         <article id="hypergate" class="callout">
-          <h3>HyperGate — Sub-Millisecond BM25 Tool Pruning &amp; Cost Circuit Breaker</h3>
-          <p>Prunes 500–2,000+ tool schemas down to top-K candidates in under <code>0.3 ms</code> (saving ~<code>95%</code> prompt tokens) while enforcing per-session USD and turn limits (HTTP <code>429</code> abort on runaway loops).</p>
+          <h3>HyperGate — BM25 Tool Pruning, Micro-Dollar Budgets &amp; Private Gateway</h3>
+          <p>Prunes 500–2,000+ tool schemas down to top-K candidates in under <code>0.3 ms</code> (saving ~<code>95%</code> prompt tokens). Standalone <code>v2.0.0</code> adds <code>BudgetLedgerV2</code> (SQLite WAL &amp; PostgreSQL), <code>EgressPolicy</code>, <code>RetentionPolicy</code>, <code>PrivateGatewayV2Server</code>, <code>SignedWebhookWorker</code>, and experimental <code>ASTCodeGraph</code>.</p>
           <p><a href="https://github.com/creativeuncommons/HyperGate">GitHub Repository<span class="visually-hidden"> (HyperGate)</span></a> &middot; <a href="https://github.com/creativeuncommons/HyperGate/blob/main/USAGE.md">USAGE.md<span class="visually-hidden"> (HyperGate)</span></a> &middot; <a href="https://github.com/creativeuncommons/HyperGate/blob/main/SPECIFICATION.md">SPECIFICATION.md<span class="visually-hidden"> (HyperGate)</span></a></p>
         </article>
 
         <article id="zeroleak" class="callout">
-          <h3>ZeroLeak — In-Memory Vault PII &amp; Secrets Firewall</h3>
-          <p>Reversibly replaces SSNs, cards (Luhn), IPs, emails, keys, JWTs, and custom rules inside an ephemeral per-<code>trace_id</code> RAM vault—guaranteeing zero raw secrets hit durable disk logs.</p>
+          <h3>ZeroLeak — In-Memory Vault PII &amp; Unicode 15.0.0 Secrets Firewall</h3>
+          <p>Reversibly replaces SSNs, cards (Luhn), IPs, emails, keys, JWTs, and custom rules inside an ephemeral per-<code>trace_id</code> RAM vault—guaranteeing zero raw secrets hit durable disk logs. Standalone <code>v2.0.0</code> includes <code>ThreeRepMasker</code> (NFKC + <code>Cf</code> provenance) and streaming <code>TextDeltaUnmasker</code>.</p>
           <p><a href="https://github.com/creativeuncommons/ZeroLeak">GitHub Repository<span class="visually-hidden"> (ZeroLeak)</span></a> &middot; <a href="https://github.com/creativeuncommons/ZeroLeak/blob/main/USAGE.md">USAGE.md<span class="visually-hidden"> (ZeroLeak)</span></a> &middot; <a href="https://github.com/creativeuncommons/ZeroLeak/blob/main/SPECIFICATION.md">SPECIFICATION.md<span class="visually-hidden"> (ZeroLeak)</span></a></p>
         </article>
 
         <article id="zeroloop" class="callout">
-          <h3>ZeroLoop — Crash-Proof SHA-256 Hash-Chained Durable Loops</h3>
-          <p>Replaces fragile <code>while True</code> loops with commit-before-step SQLite WAL (or PostgreSQL) checkpoints, deterministic idempotency keys preventing duplicate external side effects, and cryptographic chain tamper verification.</p>
+          <h3>ZeroLoop — Crash-Proof SHA-256 Durable Loops &amp; Audit Outbox</h3>
+          <p>Replaces fragile <code>while True</code> loops with commit-before-step SQLite WAL (or PostgreSQL) checkpoints and deterministic idempotency keys. Standalone <code>v2.0.0</code> adds <code>AuditOutboxV2</code> with separated erasable payloads (<code>ERASURE_TOMBSTONE</code>), atomic lease claims, and chain verification.</p>
           <p><a href="https://github.com/creativeuncommons/ZeroLoop">GitHub Repository<span class="visually-hidden"> (ZeroLoop)</span></a> &middot; <a href="https://github.com/creativeuncommons/ZeroLoop/blob/main/USAGE.md">USAGE.md<span class="visually-hidden"> (ZeroLoop)</span></a> &middot; <a href="https://github.com/creativeuncommons/ZeroLoop/blob/main/SPECIFICATION.md">SPECIFICATION.md<span class="visually-hidden"> (ZeroLoop)</span></a></p>
         </article>
 
         <article id="agenttrace" class="callout">
-          <h3>AgentTrace — W3C Traceparent &amp; Async Single-Writer OTLP Telemetry</h3>
-          <p>Captures agent steps, tool spans, and policy verdicts with an async single-writer WAL batching thread (<code>21.9 µs</code> p50 composite overhead) and PostgreSQL adapter support.</p>
+          <h3>AgentTrace — W3C Traceparent &amp; Native OTLP/HTTP Telemetry</h3>
+          <p>Captures agent steps, tool spans, and policy verdicts with an async single-writer WAL batching thread and PostgreSQL adapter support. Standalone <code>v2.0.0</code> adds <code>OTLPHTTPExporterV2</code> (<code>/v1/logs</code>, <code>/v1/traces</code>, redirects disabled, <code>partialSuccess</code> &amp; <code>INVALID_ACK</code> handling).</p>
           <p><a href="https://github.com/creativeuncommons/AgentTrace">GitHub Repository<span class="visually-hidden"> (AgentTrace)</span></a> &middot; <a href="https://github.com/creativeuncommons/AgentTrace/blob/main/USAGE.md">USAGE.md<span class="visually-hidden"> (AgentTrace)</span></a> &middot; <a href="https://github.com/creativeuncommons/AgentTrace/blob/main/SPECIFICATION.md">SPECIFICATION.md<span class="visually-hidden"> (AgentTrace)</span></a></p>
         </article>
 
         <article id="zeroguard" class="callout">
-          <h3>ZeroGuard — Deterministic Shell Lexer, Policy Linter &amp; Hook Firewall</h3>
-          <p>Compiles <code>AGENTS.md</code> / <code>CLAUDE.md</code> <code>```rule</code> blocks and <code>.zeroguard/policy.json</code> manifests into sub-millisecond Python &amp; <code>2.8 MB</code> native Rust gates unwrapping <code>sh -c</code>, <code>eval</code>, subshells, and blocking masked PII surrogate egress.</p>
+          <h3>ZeroGuard — Deterministic Shell Lexer, Killswitch &amp; Hook Firewall</h3>
+          <p>Compiles <code>AGENTS.md</code> / <code>CLAUDE.md</code> <code>```rule</code> blocks and <code>.zeroguard/policy.json</code> manifests into sub-millisecond Python &amp; <code>2.8 MB</code> native Rust gates unwrapping <code>sh -c</code>, <code>eval</code>, subshells, and blocking masked PII surrogate egress. Standalone <code>v2.0.0</code> adds <code>KillswitchController</code>/<code>KillswitchClient</code> and <code>AgentContainerProfile</code>.</p>
           <p><a href="https://github.com/creativeuncommons/ZeroGuard">GitHub Repository<span class="visually-hidden"> (ZeroGuard)</span></a> &middot; <a href="https://github.com/creativeuncommons/ZeroGuard/blob/main/USAGE.md">USAGE.md<span class="visually-hidden"> (ZeroGuard)</span></a> &middot; <a href="https://github.com/creativeuncommons/ZeroGuard/blob/main/SPECIFICATION.md">SPECIFICATION.md<span class="visually-hidden"> (ZeroGuard)</span></a></p>
         </article>
       </div>
@@ -365,7 +418,7 @@ docker run --rm --read-only \
     <section id="benchmarks" class="section" aria-labelledby="h-benchmarks">
       <div class="container">
         <span class="section-index">04 / Verified Benchmarks &amp; Dual License</span>
-        <h2 id="h-benchmarks">Measured Overhead &amp; Colab T4 Real-PostgreSQL GA Gauntlet (`v2.0.0`)</h2>
+        <h2 id="h-benchmarks">Measured Overhead &amp; Colab T4 Real-PostgreSQL GA Gauntlet (<code>v2.0.0</code>)</h2>
         <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="tbl-bench">
           <table>
             <caption id="tbl-bench">ZeroStack v2.0.0 GA Benchmarks (darwin arm64 3-Tier SLA Suite &amp; Linux x86_64 NVIDIA T4 Real-PostgreSQL Gauntlet)</caption>
