@@ -137,5 +137,11 @@ ZeroStack explicitly documents three architectural boundaries (`0` unexpected vu
 
 ## 5. Support & Compliance
 - **Support Page:** https://creativeuncommonssoftware.com/support/
+- **Harness Integration Guide (Solo & Enterprise):** https://github.com/creativeuncommons/ZeroStack/blob/main/docs/HARNESS_INTEGRATIONS.md
+  - Native `ZeroGuard` hooks (Python + Rust parity): `--harness antigravity | claude | codex | hermes` (including **Hermes Agent** by Nous Research: `pre_tool_call`, `pre_llm_call`, `post_tool_call`, `session_start`, exit code `2` fail-closed deny).
+  - MCP clients: Cursor, Windsurf, Cline, Claude Desktop, VS Code.
+  - Python frameworks: LangChain / LangGraph, OpenAI Agents SDK, Anthropic SDK, Google ADK, CrewAI, AutoGen, PydanticAI.
+- **Enterprise ARB Starter Kit & InfoSec Questionnaire:** https://github.com/creativeuncommons/ZeroStack/blob/main/docs/v2/ARB_STARTER_KIT.md
+- **Security Policy & Vulnerability Reporting:** https://github.com/creativeuncommons/ZeroStack/blob/main/SECURITY.md (`jc@creativeuncommonssoftware.com`)
 - **Privacy Policy:** https://creativeuncommonssoftware.com/privacy/
 - **Direct Email:** jc@creativeuncommonssoftware.com

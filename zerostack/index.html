@@ -477,6 +477,53 @@ docker run --rm --read-only \
         <p class="prose">All seven ZeroStack repositories are dual-licensed under <a href="https://github.com/creativeuncommons/ZeroStack/blob/main/LICENSE-APACHE">Apache License 2.0</a> OR <a href="https://github.com/creativeuncommons/ZeroStack/blob/main/LICENSE-MIT">MIT License</a> (<code>MIT OR Apache-2.0</code>), allowing organizations to adopt Apache 2.0 patent protections or MIT terms as needed.</p>
       </div>
     </section>
+
+    <section id="harnesses" class="section" aria-labelledby="h-harnesses">
+      <div class="container">
+        <span class="section-index">05 / Harness Integrations &amp; Enterprise Readiness</span>
+        <h2 id="h-harnesses">Commercial &amp; Open-Source Harness Support</h2>
+        <p class="prose">Copy-paste integration guides live in <a href="https://github.com/creativeuncommons/ZeroStack/blob/main/docs/HARNESS_INTEGRATIONS.md">docs/HARNESS_INTEGRATIONS.md</a>. Enterprise Architecture Review Board (ARB) teams can start with <a href="https://github.com/creativeuncommons/ZeroStack/blob/main/docs/v2/ARB_STARTER_KIT.md">docs/v2/ARB_STARTER_KIT.md</a> and <a href="https://github.com/creativeuncommons/ZeroStack/blob/main/SECURITY.md">SECURITY.md</a>.</p>
+        <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="tbl-harnesses">
+          <table>
+            <caption id="tbl-harnesses">Supported Coding Harnesses, MCP Clients, and Agent Frameworks</caption>
+            <thead>
+              <tr>
+                <th scope="col">Harness / Framework</th>
+                <th scope="col">Integration Mode</th>
+                <th scope="col">Primary Pillars</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Hermes Agent (Nous Research)</th>
+                <td data-label="Integration Mode">Native <code>--harness hermes</code> shell hooks (<code>pre_tool_call</code>, <code>pre_llm_call</code>, <code>post_tool_call</code>) + Python plugin + <code>mcp_servers:</code></td>
+                <td data-label="Primary Pillars">ZeroGuard, ZeroLeak, ZeroMCP</td>
+              </tr>
+              <tr>
+                <th scope="row">Claude Code &amp; OpenAI Codex CLI</th>
+                <td data-label="Integration Mode">Native <code>--harness claude</code> / <code>--harness codex</code> hooks + <code>CLAUDE.md</code> / <code>AGENTS.md</code> linting</td>
+                <td data-label="Primary Pillars">ZeroGuard, ZeroMCP, ZeroLeak</td>
+              </tr>
+              <tr>
+                <th scope="row">Google Antigravity</th>
+                <td data-label="Integration Mode">Native <code>--harness antigravity</code> (<code>.agents/hooks.json</code>) + <code>Stop</code> freshness gate</td>
+                <td data-label="Primary Pillars">ZeroGuard, ZeroMCP</td>
+              </tr>
+              <tr>
+                <th scope="row">Cursor, Windsurf, Cline, Claude Desktop &amp; VS Code</th>
+                <td data-label="Integration Mode">Standard MCP stdio server (<code>ZeroMCP</code>)</td>
+                <td data-label="Primary Pillars">ZeroMCP, ZeroGuard, ZeroLeak</td>
+              </tr>
+              <tr>
+                <th scope="row">LangGraph, OpenAI/Anthropic SDKs, Google ADK, CrewAI, AutoGen, PydanticAI</th>
+                <td data-label="Integration Mode"><code>wrap_openai</code> / <code>wrap_anthropic</code> / <code>RunnableLambda</code> + <code>ZeroGuardEngine</code></td>
+                <td data-label="Primary Pillars">Full ZeroStack or 1&ndash;2 pillars</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
