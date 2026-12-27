@@ -379,12 +379,12 @@ docker run --rm --read-only \
             <tbody>
               <tr>
                 <th scope="row">Composite 6-Engine Pipeline Overhead</th>
-                <td class="num" data-label="Measured Result">p50 0.800 ms &middot; p95 1.253 ms &middot; p99 2.896 ms (&lt; 5.0 ms SLA)</td>
+                <td class="num" data-label="Measured Result">p50 0.819 ms &middot; p95 1.148 ms &middot; p99 2.888 ms (&lt; 5.0 ms SLA)</td>
                 <td data-label="Status"><span class="tag tag-pass">PASS</span></td>
               </tr>
               <tr>
-                <th scope="row">Colab T4 Axis 1 — 16-Process Soak (31.0 s)</th>
-                <td class="num" data-label="Measured Result">354 turns (11.0 t/s) &middot; 0 errors &middot; max RSS 44.8 MB &middot; 0 leaks</td>
+                <th scope="row">Colab T4 Axis 1 — 32-Process Soak (31.97 s)</th>
+                <td class="num" data-label="Measured Result">320 turns (10.0 t/s) &middot; 0 errors &middot; max RSS 44.68 MB &middot; 0 leaks</td>
                 <td data-label="Status"><span class="tag tag-pass">PASS</span></td>
               </tr>
               <tr>
@@ -399,12 +399,12 @@ docker run --rm --read-only \
               </tr>
               <tr>
                 <th scope="row">Colab T4 Axis 6 — Real PostgreSQL Contention</th>
-                <td class="num" data-label="Measured Result">16/16 loops &middot; 240/240 spans &middot; 29 MVCC conflicts healed</td>
+                <td class="num" data-label="Measured Result">16/16 loops &middot; 240/240 spans &middot; 23 MVCC conflicts healed</td>
                 <td data-label="Status"><span class="tag tag-pass">PASS</span></td>
               </tr>
               <tr>
-                <th scope="row">Colab T4 Axis 7 — v2.0 G3 Security &amp; Multi-DB Gauntlet</th>
-                <td class="num" data-label="Measured Result">93/93 SQLi blocked &middot; live PG RO &amp; ZeroLeak ok &middot; 16-proc SQLite+PG budget race exact 5/11 &middot; SQL validate p50 48 &mu;s &middot; Killswitch p50 3 &mu;s &middot; Webhook p50 6 &mu;s</td>
+                <th scope="row">Colab T4 Axis 7 — v2.0 G4 Security, Outbox, OTLP &amp; Multi-DB Gauntlet</th>
+                <td class="num" data-label="Measured Result">93/93 SQLi blocked &middot; live PG RO &amp; ZeroLeak ok &middot; 16-proc SQLite+PG budget race exact 5/11 &middot; v8 G4 outbox/OTLP/eval/AST PASS &middot; SQL validate p50 52 &mu;s &middot; Killswitch p50 3 &mu;s &middot; Webhook p50 6 &mu;s</td>
                 <td data-label="Status"><span class="tag tag-pass">PASS</span></td>
               </tr>
             </tbody>
