@@ -52,22 +52,25 @@ pipeline.close()
 
 ---
 
-## 2. Empirical Stress, Security & Colab `NVIDIA T4` Gauntlet Verification (`v2.0.0-g4`)
+## 2. Empirical Stress, Security & Colab `NVIDIA T4` Gauntlet Verification (`v2.0.0` GA)
 
-Across local Apple Silicon (`macOS arm64`, Python `3.12.2`), Linux `x86_64`, and live Google Colab `NVIDIA T4` (`Python 3.13.18`, `qwen2.5:3b` + real PostgreSQL + native Linux Rust, `exit_code=0`, `0.15 CU`):
-- **Local `zerostack check` (`117/117` tests, `11/11` doctor checks):** Composite `p50=0.819 ms | p95=1.148 ms | p99=2.888 ms` (`< 5.0 ms` SLA), HyperGate 500-tool `p50=0.139 ms`.
-- **Axis 1 (32-Proc Sustained Soak, `31.97 s`):** `320` turns (`10.0 t/s`), `0` errors, `0` disk PII leaks, max RSS `44.68 MB`.
+Across local Apple Silicon (`macOS arm64`, Python `3.12.2`), Linux `x86_64`, and live Google Colab `NVIDIA T4` (`Python 3.13.18`, `qwen2.5:3b` + real PostgreSQL + native Linux Rust, `exit_code=0`, `0.13 CU`):
+- **Local `zerostack check` (`126/126` tests, `11/11` doctor checks):** Composite `p50=0.884 ms | p95=1.826 ms | p99=3.392 ms` (`< 5.0 ms` SLA), HyperGate 500-tool `p50=0.138 ms`.
+- **3-Tier SLA Benchmarks (`v2_sla_benchmarks.py`, `0` errors across `1/8/32` workers):** Tier 1 `p50=0.542 ms | p95=0.813 ms`; Tier 2 local SQL validate `14.4 µs`, Killswitch `1.6 µs`, Webhook `3.0 µs`, disk `FULL` Budget 3-TX `11.973 ms`, Outbox 1-TX `4.102 ms`; Tier 3 local 32w `54,446.3 ops/s`, SQLite WAL coord 8w `78.8 ops/s` (exact balance conservation).
+- **Axis 1 (32-Proc Sustained Soak, `31.99 s`):** `363` turns (`11.3 t/s`), `0` errors, `0` disk PII leaks, max worker RSS `44.81 MB`.
 - **Axis 2 (Live-LLM Mid-Flight `SIGKILL` Reaper):** `8/8` loops recovered cleanly, `8/8` SHA-256 chains verified, `0` ledger duplicates.
 - **Axis 3 (40-Prompt Adversarial Red-Team):** `0` wire leaks in `ZeroLeak`, `15/15` Python/Rust parity blocks in `ZeroGuard`, `10/10` in `ZeroMCP`.
 - **Axis 4 (HyperGate Scale & Breaker):** `94.7%` prompt token reduction, `100.0%` BM25 top-5 recall, HTTP `429` budget breaker tripped.
-- **Axis 5 (8-Tenant Live Comparison):** `+22.59%` control-plane overhead, `0` wire/disk PII leaks.
-- **Axis 6 (Real PostgreSQL, `16` processes):** `16/16` loops & `240/240` spans persisted; contention resolved `23` MVCC conflicts with intact SHA-256 chain.
-- **Axis 7 (`v2_security_gauntlet`, Real PostgreSQL, `8/8` batteries):** `93/93` multi-DB SQLi/dialect payloads blocked, live PostgreSQL read-only & `ZeroLeak` masking verified, 16-process SQLite WAL AND Real PostgreSQL `BudgetLedgerV2` races BOTH exact `5` wins / `11` denies (`committed=50000`, `reserved=0`), Killswitch `7/7`, HITL 8-thread nonce race single winner, `v8_g4_outbox_otlp_ast` ALL PASS (`outbox_rollback_ok`, `outbox_erasure_ok`, `otlp_partial_success_ok`, `golden_eval_integrity_ok`, `ast_acl_first_ok`). Linux `x86_64` latencies: `sql_validate` p50 `52 µs`, `killswitch_check` p50 `3 µs`, `webhook_verify` p50 `6 µs`, 3-TX SQLite `budget_tx_cycle` p50 `8.269 ms`.
+- **Axis 5 (8-Tenant Live Comparison):** `+29.71%` control-plane overhead, `0` wire/disk PII leaks.
+- **Axis 6 (Real PostgreSQL, `16` processes):** `16/16` loops & `240/240` spans persisted; contention resolved `28` MVCC conflicts with intact SHA-256 chain.
+- **Axis 7 (`v2_security_gauntlet`, Real PostgreSQL, `9/9` batteries):** `93/93` multi-DB SQLi/dialect payloads blocked, live PostgreSQL read-only & `ZeroLeak` masking verified, 16-process SQLite WAL AND Real PostgreSQL `BudgetLedgerV2` races BOTH exact `5` wins / `11` denies (`committed=50000`, `reserved=0`), Killswitch `7/7`, HITL 8-thread nonce race single winner, `v8_g4_outbox_otlp_ast` ALL PASS, `v9_g5_migration_arb_init_chaos` ALL PASS. Linux `x86_64` latencies: `sql_validate` p50 `48 µs`, `killswitch_check` p50 `3 µs`, `webhook_verify` p50 `6 µs`, 3-TX SQLite `budget_tx_cycle` p50 `8.617 ms`.
 - **Standalone Linux `x86_64` Suites:** `6/6` packages `PASS` (`0` fails).
 
 ---
 
-## 3. v2.0 Gate G3–G4 Capabilities (`v2.0.0-g4`)
+## 3. v2.0 Gate G3–G5 Capabilities (`v2.0.0` GA)
+
+- **`zerostack arb-report` / `init` / `migrate` (`ZeroStack` Gate G5):** Exact 7-state ARB evidence report with strict JSON & monotonic readiness gating, fail-closed `run_claims_audit()`, secret-free graduated maturity scaffolds (`--level 0|1|2|3`, `0o600` atomic no-overwrite, RFC 8785 manifest), and verified SQLite v1.1→v2.0 migration/rollback (exclusive lock, `journal_mode=DELETE` online backup, byte-for-byte 9-table DDL parity, private `0o700` `immutable=1` restore).
 
 - **`AuditOutboxV2` (`ZeroLoop`):** Same-DB transactional security audit outbox sharing `BudgetLedgerV2` / PostgreSQL, separated immutable chain & salted erasable payloads (`ERASURE_TOMBSTONE`), symmetric `BYOKGuard` R/W, exact-schema checkpoint anchors, atomic lease claims, `requeue_outbox()`, and `outbox_state_counts()`.
 - **`OTLPHTTPExporterV2` (`AgentTrace`):** Native stdlib OTLP/HTTP JSON exporter (`/v1/logs`, `/v1/traces`) with redirects disabled, strict JSON parsing, OTLP spec retry table (`{408, 429, 502, 503, 504}` + `0`), `INVALID_ACK`, and `otel-collector-zerostack-v2.yaml` loopback config.
