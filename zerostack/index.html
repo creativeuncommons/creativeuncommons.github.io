@@ -37,7 +37,7 @@
           "name": "Creative UnCommons",
           "legalName": "Creative UnCommons Software"
         },
-        "dateModified": "2026-12-04"
+        "dateModified": "2026-12-27"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -379,27 +379,32 @@ docker run --rm --read-only \
             <tbody>
               <tr>
                 <th scope="row">Composite 6-Engine Pipeline Overhead</th>
-                <td class="num" data-label="Measured Result">p50 0.87–1.01 ms &middot; p95 1.38–2.04 ms (&lt; 5.0 ms SLA)</td>
+                <td class="num" data-label="Measured Result">p50 0.811 ms &middot; p95 1.192 ms &middot; p99 2.803 ms (&lt; 5.0 ms SLA)</td>
                 <td data-label="Status"><span class="tag tag-pass">PASS</span></td>
               </tr>
               <tr>
-                <th scope="row">Colab L4 Axis 1 — 32-Process Soak (181.2 s)</th>
-                <td class="num" data-label="Measured Result">20,684 turns (114.2 t/s) &middot; 0 errors &middot; max RSS 41.05 MB</td>
+                <th scope="row">Colab T4 Axis 1 — 16-Process Soak (31.0 s)</th>
+                <td class="num" data-label="Measured Result">448 turns (14.4 t/s) &middot; 0 errors &middot; max RSS 43.9 MB &middot; 0 leaks</td>
                 <td data-label="Status"><span class="tag tag-pass">PASS</span></td>
               </tr>
               <tr>
-                <th scope="row">Colab L4 Axis 2 — Live-LLM SIGKILL Reaper</th>
+                <th scope="row">Colab T4 Axis 2 — Live-LLM SIGKILL Reaper</th>
                 <td class="num" data-label="Measured Result">8/8 recovered &middot; 8/8 SHA-256 chains verified &middot; 0 duplicates</td>
                 <td data-label="Status"><span class="tag tag-pass">PASS</span></td>
               </tr>
               <tr>
-                <th scope="row">Colab L4 Axis 4 — HyperGate Scale &amp; SEO</th>
-                <td class="num" data-label="Measured Result">94.7% token savings &middot; 100% BM25 top-5 recall &middot; SEO stopped</td>
+                <th scope="row">Colab T4 Axis 4 — HyperGate Scale &amp; SEO</th>
+                <td class="num" data-label="Measured Result">94.7% token savings &middot; 100.0% BM25 top-5 recall &middot; 429 tripped</td>
                 <td data-label="Status"><span class="tag tag-pass">PASS</span></td>
               </tr>
               <tr>
-                <th scope="row">Colab L4 Axis 6 — Real PostgreSQL Contention</th>
-                <td class="num" data-label="Measured Result">16/16 loops &middot; 240/240 spans &middot; 26 MVCC conflicts healed</td>
+                <th scope="row">Colab T4 Axis 6 — Real PostgreSQL Contention</th>
+                <td class="num" data-label="Measured Result">16/16 loops &middot; 240/240 spans &middot; 29 MVCC conflicts healed</td>
+                <td data-label="Status"><span class="tag tag-pass">PASS</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Colab T4 Axis 7 — v2.0 G3 Security &amp; Multi-DB Gauntlet</th>
+                <td class="num" data-label="Measured Result">55/55 SQLi blocked &middot; live PG RO &amp; ZeroLeak ok &middot; 16-proc SQLite+PG budget race exact 5/11 &middot; SQL validate p50 24 &mu;s &middot; Killswitch p50 3 &mu;s &middot; Webhook p50 6 &mu;s</td>
                 <td data-label="Status"><span class="tag tag-pass">PASS</span></td>
               </tr>
             </tbody>

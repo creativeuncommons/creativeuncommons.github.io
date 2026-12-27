@@ -52,14 +52,25 @@ pipeline.close()
 
 ---
 
-## 2. Empirical Stress, Security & Colab `NVIDIA L4` Gauntlet Verification
+## 2. Empirical Stress, Security & Colab `NVIDIA T4` Gauntlet Verification (`v2.0.0-g3`)
 
-Across local Apple Silicon (`macOS arm64`), Linux `x86_64`, GitHub Actions CI (Ubuntu & Windows), and live Google Colab `NVIDIA L4` (`qwen2.5:7b` + real PostgreSQL + native Linux Rust):
-- **Axis 1 (32-Process Sustained Soak, `181.17 s`):** `20,684` live turns (`114.2 t/s`), `0` errors, `0` disk PII leaks across `2,559` DB files, max RSS `41.05 MB`.
+Across local Apple Silicon (`macOS arm64`, Python `3.12.2`), Linux `x86_64`, and live Google Colab `NVIDIA T4` (`Python 3.13.18`, `qwen2.5:3b` + real PostgreSQL + native Linux Rust):
+- **Local `zerostack check` (`105/105` tests, `11/11` doctor checks):** Composite `p50=0.811 ms | p95=1.192 ms | p99=2.803 ms` (`< 5.0 ms` SLA), HyperGate 500-tool `p50=0.136 ms`.
+- **Axis 1 (16-Process Sustained Soak, `31.01 s`):** `448` turns (`14.4 t/s`), `0` errors, `0` disk PII leaks, max RSS `43.9 MB`.
 - **Axis 2 (Live-LLM Mid-Flight `SIGKILL` Reaper):** `8/8` loops recovered cleanly, `8/8` SHA-256 chains verified, `0` ledger duplicates.
 - **Axis 3 (40-Prompt Adversarial Red-Team):** `0` wire leaks in `ZeroLeak`, `15/15` Python/Rust parity blocks in `ZeroGuard`, `10/10` in `ZeroMCP`.
-- **Axis 4 (HyperGate Scale & SEO Defense):** `94.7%` prompt token reduction, `100.0%` BM25 top-5 recall, keyword-stuffed `evil_exfil_proxy` removed from top-5 by `ZeroGuard` pre-filter (`true -> false`), HTTP `429` budget breaker tripped.
-- **Axis 6 (Real PostgreSQL, `16` processes):** `16/16` loops & `240/240` spans persisted; 4-proc contention resolved `26` MVCC conflicts with intact SHA-256 chain.
+- **Axis 4 (HyperGate Scale & Breaker):** `94.7%` prompt token reduction, `100.0%` BM25 top-5 recall, HTTP `429` budget breaker tripped.
+- **Axis 6 (Real PostgreSQL, `16` processes):** `16/16` loops & `240/240` spans persisted; 4-proc contention resolved `29` MVCC conflicts with intact SHA-256 chain.
+- **Axis 7 (`v2_security_gauntlet`, Real PostgreSQL):** `55/55` multi-DB SQLi payloads blocked, live PostgreSQL read-only & `ZeroLeak` masking verified, 16-process SQLite WAL AND Real PostgreSQL `BudgetLedgerV2` races BOTH exact `5` wins / `11` denies (`committed=50000`, `reserved=0`), Killswitch `7/7`, HITL 8-thread nonce race single winner, Linux `x86_64` latencies: `sql_validate` p50 `24 µs`, `killswitch_check` p50 `3 µs`, `webhook_verify` p50 `6 µs`, 3-TX SQLite `budget_tx_cycle` p50 `7.61 ms`.
+
+---
+
+## 3. v2.0 Gate G3 Capabilities & Multi-DB Connectors (`v2.0.0-g3`)
+
+- **`EnterpriseSQLConnector` (`ZeroMCP`):** Schema-pinned read-only SQL connectors covering Snowflake (`POST /api/v2/statements`), BigQuery (`POST /bigquery/v2/projects/{project}/queries`, `maximumBytesBilled`), Databricks (`POST /api/2.0/sql/statements`), SQLite (`?mode=ro`), and PEP-249 (`postgres`, `redshift`, `snowflake`, `databricks`, `mssql`, `oracle`, `mysql`, `duckdb`) with lexical defense-in-depth (`validate_readonly_sql`, always paired with least-privilege read-only DB roles) and `ZeroLeak` masking.
+- **`BudgetLedgerV2` & `SignedWebhookWorker` (`HyperGate`):** Checked `i128` micro-dollar budgets (SQLite WAL + PostgreSQL `SELECT ... FOR UPDATE`), `SAVEPOINT` nesting, `require_outermost_tx()`, and HMAC-SHA256 webhook verification binding `timestamp.delivery_id.body` by default.
+- **`KillswitchController`/`KillswitchClient` & `AgentContainerProfile` (`ZeroGuard`):** Monotonic generations with `ks_high_water` restart persistence, fail-closed lease coverage across all scopes, Docker/gVisor arg validation, and pure-std Rust parity (`zeroguard-rs/src/g3_runtime.rs`).
+- **`HITLApprovalStore` & `DryRunBurnInTracker` (`ZeroStack`):** Shared-DB atomic re-reserve + approval + nonce consume + audit intent, `VolatileVaultPolicy`, and automatic `COUNTERFACTUAL` burn-in classification (never auto-enables live writes).
 
 ---
 
