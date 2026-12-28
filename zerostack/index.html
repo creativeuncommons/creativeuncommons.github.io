@@ -37,7 +37,7 @@
           "name": "Creative UnCommons",
           "legalName": "Creative UnCommons Software"
         },
-        "dateModified": "2026-12-27"
+        "dateModified": "2026-12-28"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -149,6 +149,7 @@
           <li><a href="#zeroguard">ZeroGuard</a></li>
           <li><a href="#boundaries">Security Boundaries</a></li>
           <li><a href="#benchmarks">Benchmarks</a></li>
+          <li><a href="#procurement-faq">Procurement FAQ</a></li>
         </ul>
       </div>
     </section>
@@ -156,7 +157,7 @@
     <section id="quickstart" class="section" aria-labelledby="h-quickstart">
       <div class="container">
         <span class="section-index">01 / Installation &amp; Turnkey Runtime</span>
-        <h2 id="h-quickstart">Quickstart: 3-Command <code>v2.0.0</code> Initiation</h2>
+        <h2 id="h-quickstart">Quickstart: 3-Command <code>v2.1.0</code> Initiation</h2>
         <p class="prose">Clone <code>ZeroStack</code> recursively for the full enterprise control plane — or jump straight to <a href="#pillars">Section 02</a> to use just <strong>1 or 2 packages standalone</strong> with zero suite lock-in.</p>
 
         <div class="code-block">
@@ -418,10 +419,10 @@ docker run --rm --read-only \
     <section id="benchmarks" class="section" aria-labelledby="h-benchmarks">
       <div class="container">
         <span class="section-index">04 / Verified Benchmarks &amp; Dual License</span>
-        <h2 id="h-benchmarks">Measured Overhead &amp; Colab T4 Real-PostgreSQL GA Gauntlet (<code>v2.0.0</code>)</h2>
+        <h2 id="h-benchmarks">Measured Overhead &amp; Colab T4 Real-PostgreSQL GA Gauntlet (<code>v2.1.0</code>)</h2>
         <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="tbl-bench">
           <table>
-            <caption id="tbl-bench">ZeroStack v2.0.0 GA Benchmarks (darwin arm64 3-Tier SLA Suite &amp; Linux x86_64 NVIDIA T4 Real-PostgreSQL Gauntlet)</caption>
+            <caption id="tbl-bench">ZeroStack v2.1.0 GA Benchmarks (darwin arm64 4-Tier SLA Suite &amp; Linux x86_64 NVIDIA T4 Real-PostgreSQL Gauntlet, p50 / p90 / p95 / p99)</caption>
             <thead>
               <tr>
                 <th scope="col">Suite / Axis</th>
@@ -431,43 +432,43 @@ docker run --rm --read-only \
             </thead>
             <tbody>
               <tr>
-                <th scope="row">Tier 1 — Composite 6-Engine Pipeline Overhead</th>
-                <td class="num" data-label="Measured Result">p50 0.542 ms &middot; p95 0.813 ms (&lt; 5.0 ms SLA) &middot; Full check p50 0.884 ms / p95 1.826 ms</td>
+                <th scope="row">Tier 1 &mdash; Composite 6-Engine Pipeline Overhead (N=400)</th>
+                <td class="num" data-label="Measured Result">darwin: p50 0.528 ms &middot; p90 0.673 ms &middot; p95 0.765 ms &middot; p99 1.638 ms &middot; full check p50 0.811 / p95 1.234 ms (&lt; 5.0 ms SLA)</td>
                 <td data-label="Status"><span class="tag tag-pass">PASS</span></td>
               </tr>
               <tr>
-                <th scope="row">Tier 2 — Local Enforcement vs. Disk <code>FULL</code> Fsync</th>
-                <td class="num" data-label="Measured Result">SQL validate p50 14.4 &mu;s &middot; Killswitch 1.6 &mu;s &middot; Webhook 3.0 &mu;s &middot; Budget 3-TX 11.973 ms &middot; Outbox 1-TX 4.102 ms</td>
+                <th scope="row">Tier 2 &mdash; Local Enforcement vs. Disk <code>FULL</code> Fsync</th>
+                <td class="num" data-label="Measured Result">SQL validate p50 14.9 &mu;s &middot; Killswitch 1.5 &mu;s &middot; Webhook 2.8 &mu;s &middot; Budget 3-TX 12.011 ms &middot; Outbox 1-TX 4.134 ms</td>
                 <td data-label="Status"><span class="tag tag-pass">PASS</span></td>
               </tr>
               <tr>
-                <th scope="row">Tier 3 — Concurrency Saturation (1 / 8 / 32 workers)</th>
-                <td class="num" data-label="Measured Result">Local 32w 60,141.4 ops/s &middot; SQLite WAL coord 8w 81.3 ops/s &middot; 0 errors &middot; exact balance conservation</td>
+                <th scope="row">Tier 3 &mdash; SQLite WAL vs. Pooled PostgreSQL (<code>pool=32</code>, Linux T4)</th>
+                <td class="num" data-label="Measured Result">Local 32w 53,202.5 ops/s (darwin) / 23,018.3 (Linux) &middot; PG 1w 7.30 ms (122.7 ops/s) &middot; 8w 30.69 ms (159.1 ops/s) &middot; 32w 149.78 ms (153.9 ops/s) &middot; 64w 368.54 ms (125.8 ops/s) &middot; 0 errors &middot; 100% conserved</td>
                 <td data-label="Status"><span class="tag tag-pass">PASS</span></td>
               </tr>
               <tr>
-                <th scope="row">Colab T4 Axis 1 — 32-Process Soak (33.05 s)</th>
-                <td class="num" data-label="Measured Result">348 turns (10.5 t/s) &middot; 0 errors &middot; max RSS 40.39 MB &middot; 0 disk leaks</td>
+                <th scope="row">Tier 4 &mdash; Live HTTP POST &amp; Chunked SSE TTFT</th>
+                <td class="num" data-label="Measured Result">Linux T4: POST p50 13.823 ms / p95 15.090 ms &middot; SSE TTFT p50 7.573 ms / p95 9.120 ms (darwin: 18.712 / 17.114 ms)</td>
                 <td data-label="Status"><span class="tag tag-pass">PASS</span></td>
               </tr>
               <tr>
-                <th scope="row">Colab T4 Axis 2 — Live-LLM SIGKILL Reaper</th>
-                <td class="num" data-label="Measured Result">8/8 recovered &middot; 8/8 SHA-256 chains verified &middot; 0 duplicates</td>
+                <th scope="row">Colab T4 Axis 1 &mdash; 32-Process Soak (32.16 s)</th>
+                <td class="num" data-label="Measured Result">360 turns (11.2 t/s) &middot; 0 errors &middot; max RSS 40.71 MB &middot; 0 disk leaks</td>
                 <td data-label="Status"><span class="tag tag-pass">PASS</span></td>
               </tr>
               <tr>
-                <th scope="row">Colab T4 Axis 4 — HyperGate Scale &amp; SEO</th>
-                <td class="num" data-label="Measured Result">94.7% token savings &middot; 100.0% BM25 top-5 recall &middot; 429 tripped</td>
+                <th scope="row">Colab T4 Axis 2 &amp; 4 &mdash; SIGKILL Reaper &amp; HyperGate Scale</th>
+                <td class="num" data-label="Measured Result">8/8 recovered &middot; 0 duplicates &middot; 94.7% token savings &middot; 100.0% BM25 recall &middot; 429 tripped</td>
                 <td data-label="Status"><span class="tag tag-pass">PASS</span></td>
               </tr>
               <tr>
-                <th scope="row">Colab T4 Axis 6 — Real PostgreSQL Contention</th>
-                <td class="num" data-label="Measured Result">16/16 loops &middot; 240/240 spans &middot; 26 MVCC conflicts healed</td>
+                <th scope="row">Colab T4 Axis 6 &mdash; Real PostgreSQL Contention</th>
+                <td class="num" data-label="Measured Result">16/16 loops &middot; 240/240 spans &middot; 29 MVCC conflicts healed &middot; SHA-256 chain VERIFIED</td>
                 <td data-label="Status"><span class="tag tag-pass">PASS</span></td>
               </tr>
               <tr>
-                <th scope="row">Colab T4 Axis 7 — v2.0.0 GA Security &amp; Multi-DB Gauntlet (10/10)</th>
-                <td class="num" data-label="Measured Result">93/93 SQLi blocked &middot; live PG RO &amp; ZeroLeak ok &middot; 16-proc SQLite+PG budget race exact 5/11 &middot; v8 outbox/OTLP/eval/AST PASS &middot; v9 init/ARB/claims/migrate/SIGKILL PASS &middot; v10 gateway/SSE/setup PASS &middot; SQL validate p50 49 &mu;s &middot; Killswitch p50 3 &mu;s &middot; Webhook p50 9 &mu;s</td>
+                <th scope="row">Colab T4 Axis 7 &mdash; v2.1.0 GA Security Gauntlet (11/11)</th>
+                <td class="num" data-label="Measured Result">93/93 SQLi blocked &middot; 16-proc SQLite+PG budget race exact 5/11 &middot; v8&ndash;v10 PASS &middot; v11 live HTTP auth/SSE/SigV4/Azure/ZeroGuard-evasion/SQL-context PASS</td>
                 <td data-label="Status"><span class="tag tag-pass">PASS</span></td>
               </tr>
             </tbody>
@@ -475,6 +476,50 @@ docker run --rm --read-only \
         </div>
 
         <p class="prose">All seven ZeroStack repositories are dual-licensed under <a href="https://github.com/creativeuncommons/ZeroStack/blob/main/LICENSE-APACHE">Apache License 2.0</a> OR <a href="https://github.com/creativeuncommons/ZeroStack/blob/main/LICENSE-MIT">MIT License</a> (<code>MIT OR Apache-2.0</code>), allowing organizations to adopt Apache 2.0 patent protections or MIT terms as needed.</p>
+      </div>
+    </section>
+
+    <section id="procurement-faq" class="section" aria-labelledby="h-proc-faq">
+      <div class="container">
+        <span class="section-index">06 / Enterprise IT Procurement &amp; ARB FAQ</span>
+        <h2 id="h-proc-faq">Common Procurement, InfoSec &amp; Architecture Questions</h2>
+        <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="tbl-proc-faq">
+          <table>
+            <caption id="tbl-proc-faq">ZeroStack v2.1.0 Enterprise Adoption Answers</caption>
+            <thead>
+              <tr>
+                <th scope="col">Question</th>
+                <th scope="col">Verified Answer &amp; Boundary</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">What third-party dependencies are required?</th>
+                <td data-label="Verified Answer">Zero third-party Python runtime dependencies in the core single-wheel package (<code>creativeuncommons-zerostack</code>, AST-verified). Optional <code>[enterprise]</code> extra adds <code>cryptography</code> and <code>psycopg[binary,pool]</code> for JWKS/AES-GCM BYOK and pooled PostgreSQL. Offline CycloneDX 1.5 and SPDX 2.3 SBOMs ship with every release.</td>
+              </tr>
+              <tr>
+                <th scope="row">Which cloud LLM providers &amp; auth flows are built in?</th>
+                <td data-label="Verified Answer">Native AWS Bedrock SigV4 + CRC32-verified binary event-stream, Azure OpenAI (<code>api-key</code> or bearer Entra token with strict <code>api-version</code> validation), and Google Vertex AI OAuth2 (env/metadata/SA RS256 JWT). Okta JSON-array and space-delimited <code>scp</code> claims validate via optional JWKS verifier; Entra ID OBO token exchange itself remains an upstream caller responsibility.</td>
+              </tr>
+              <tr>
+                <th scope="row">How is ZeroStack packaged &amp; deployed?</th>
+                <td data-label="Verified Answer">Single self-contained Python wheel, multi-stage non-root GHCR container images (<code>base</code> zero-dep stdlib and <code>enterprise</code>), dual-network Docker Compose stack, Helm chart with NetworkPolicy default-deny egress, Windows PowerShell setup script, and 5-target prebuilt Rust binaries for <code>zeroguard</code> and <code>zeromcp</code>.</td>
+              </tr>
+              <tr>
+                <th scope="row">Does streaming preserve low TTFT and PII masking?</th>
+                <td data-label="Verified Answer">Yes. The gateway streams upstream Server-Sent Events incrementally using HTTP chunked transfer encoding with split-chunk surrogate unmasking (measured Linux T4 chunked SSE TTFT p50 7.573 ms, p95 9.120 ms).</td>
+              </tr>
+              <tr>
+                <th scope="row">How does it handle multi-host concurrency &amp; budgets?</th>
+                <td data-label="Verified Answer">SQLite WAL is strictly for single-coordinator nodes; multi-host fleets use pooled PostgreSQL (<code>pool_max_size=32</code>) with atomic integer micro-dollar reservations verified up to 64 concurrent workers with zero errors and 100% balance conservation.</td>
+              </tr>
+              <tr>
+                <th scope="row">Can developers bypass ZeroGuard via environment variables?</th>
+                <td data-label="Verified Answer">No by default. In v2.1.0, setting <code>ZEROGUARD=0</code> is ignored unless <code>ZEROGUARD_ALLOW_ENV_BYPASS=1</code> is explicitly enabled; malformed JSON hook inputs fail closed with exit code 2.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </section>
 

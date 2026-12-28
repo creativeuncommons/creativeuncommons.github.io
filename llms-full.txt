@@ -70,19 +70,15 @@ pipeline.close()
 
 ---
 
-## 2. Empirical Stress, Security & Colab `NVIDIA T4` Gauntlet Verification (`v2.0.0` GA)
+## 2. Empirical Stress, Security & Colab `NVIDIA T4` Gauntlet Verification (`v2.1.0` GA)
 
-Across local Apple Silicon (`macOS arm64`, Python `3.12.2`), Linux `x86_64`, and live Google Colab `NVIDIA T4` (`Python 3.13.18`, `qwen2.5:3b` + real PostgreSQL + native Linux Rust, `0.19 CU`):
-- **Local `zerostack check` (`135/135` tests, `39/39` ZeroGuard+Sprint B tests, `11/11` doctor checks):** Composite `p50=0.826 ms | p95=1.419 ms` (`< 5.0 ms` SLA), HyperGate 500-tool `p50=0.137 ms`.
-- **3-Tier SLA Benchmarks (`v2_sla_benchmarks.py`, `0` errors across `1/8/32` workers):** Tier 1 `p50=0.585 ms | p95=1.118 ms`; Tier 2 local SQL validate `14.1 µs`, Killswitch `1.6 µs`, Webhook `2.9 µs`, disk `FULL` Budget 3-TX `12.018 ms`, Outbox 1-TX `4.076 ms`; Tier 3 local 32w `60,141.4 ops/s`, SQLite WAL coord 8w `81.3 ops/s` (exact balance conservation).
-- **Axis 1 (32-Proc Sustained Soak, `33.05 s`):** `348` turns (`10.5 t/s`), `0` errors, `0` disk PII leaks, max worker RSS `40.39 MB`.
-- **Axis 2 (Live-LLM Mid-Flight `SIGKILL` Reaper):** `8/8` loops recovered cleanly, `8/8` SHA-256 chains verified, `0` ledger duplicates.
-- **Axis 3 (40-Prompt Adversarial Red-Team):** `0` wire leaks in `ZeroLeak`, `15/15` Python/Rust parity blocks in `ZeroGuard`, `10/10` in `ZeroMCP`.
-- **Axis 4 (HyperGate Scale & Breaker):** `94.7%` prompt token reduction, `100.0%` BM25 top-5 recall, `70.0%` LLM tool choice, HTTP `429` budget breaker tripped.
-- **Axis 5 (8-Tenant Live Comparison):** `+29.46%` control-plane overhead (`3180.831 ms` raw → `4117.934 ms` full), `0` wire/disk PII leaks.
-- **Axis 6 (Real PostgreSQL, `16` processes):** `16/16` loops & `240/240` spans persisted; contention resolved `26` MVCC conflicts with intact SHA-256 chain.
-- **Axis 7 (`v2_security_gauntlet`, Real PostgreSQL, `10/10` batteries):** `93/93` multi-DB SQLi/dialect payloads blocked, live PostgreSQL read-only & `ZeroLeak` masking verified, 16-process SQLite WAL AND Real PostgreSQL `BudgetLedgerV2` races BOTH exact `5` wins / `11` denies (`committed=50000`, `reserved=0`), Killswitch `7/7`, HITL 8-thread nonce race single winner, `v8_g4_outbox_otlp_ast` ALL PASS, `v9_g5_migration_arb_init_chaos` ALL PASS, `v10_sprint_b_gateway_sse_setup_chaos` ALL PASS. Linux `x86_64` latencies: `sql_validate` p50 `49 µs`, `killswitch_check` p50 `3 µs`, `webhook_verify` p50 `9 µs`, 3-TX SQLite `budget_tx_cycle` p50 `7.796 ms`.
-- **Standalone Linux `x86_64` Suites & Hermes Parity:** `6/6` packages `PASS` (`0` fails), `30/30` `test_zeroguard.py` (incl. Hermes Rust parity on Linux `x86_64`). Python 3.10–3.13 Unicode matrix (`SUPPORTED_UNICODE_VERSIONS` + `exact_rust_unicode_parity` opt-in) resolves Python 3.13 (`15.1.0`) runtime compatibility caught during T4 verification.
+Across local Apple Silicon (`macOS arm64`, Python `3.12.2`), Linux `x86_64`, and live Google Colab `NVIDIA T4` (`Python 3.13.18`, `git_sha=d22564c`, `qwen2.5:3b` + real PostgreSQL + `cryptography` + native Linux Rust):
+- **Single Self-Contained Wheel & Multi-Stage GHCR:** `creativeuncommons-zerostack` (`2.1.0`, `0` core Python runtime deps; optional `[enterprise]` extra for `cryptography>=42.0` + `psycopg[binary,pool]>=3.2`), clean-venv `--no-deps` smoke test PASS, `ghcr.io/creativeuncommons/zerostack:v2.1.0` & `-enterprise`, PyPI OIDC workflow ready, 5-target prebuilt `zeroguard`/`zeromcp` binaries.
+- **Native Cloud Auth & Gateway:** AWS Bedrock SigV4 + CRC32 binary event-stream, Azure OpenAI (`api-version` validated), Google Vertex AI OAuth2, Okta JSON-array/string `scp` & JWKS (`RS256`/`ES256`), true incremental `Transfer-Encoding: chunked` SSE, Claude Code `/v1/messages?beta=true`, Codex CLI `/v1/responses`.
+- **Local `zerostack check` (`143/143` tests, `47/47` ZeroGuard+Sprint B+C tests, `11/11` doctor checks):** Composite `p50=0.811 ms | p95=1.234 ms | p99=2.929 ms` (`< 5.0 ms` SLA), HyperGate 500-tool `p50=0.136 ms`.
+- **4-Tier SLA Benchmarks (`v2_sla_benchmarks.py`, `p50/p90/p95/p99`):** darwin Tier 1 (`N=400`) `p50=0.528 ms | p90=0.673 ms | p95=0.765 ms`; Tier 2 SQL `14.9 µs`, KS `1.5 µs`, WH `2.8 µs`, disk `FULL` Budget 3-TX `12.011 ms`, Outbox 1-TX `4.134 ms`; Tier 3 local 32w `53,202.5 ops/s`, SQLite coord 8w `78.2 ops/s`; Tier 4 live HTTP `p50=18.712 ms` & chunked SSE TTFT `p50=17.114 ms`.
+- **Linux `x86_64` T4 Pooled PostgreSQL (`pool=32`, 3 TX/op, 2 vCPUs):** `1w` `7.304 ms` (`122.7 ops/s`), `8w` `30.688 ms` (`159.1 ops/s`), `32w` `149.782 ms` (`153.9 ops/s`), `64w` `368.535 ms` (`125.8 ops/s`) — `0` errors, `100%` balance conserved. Linux Tier 4 HTTP `p50=13.823 ms` (`p95=15.090 ms`), chunked SSE TTFT `p50=7.573 ms` (`p95=9.120 ms`).
+- **7-Axis Live Colab T4 Gauntlet (`qwen2.5:3b` + real PG):** Axis 1 `360` turns (`11.2 t/s`, `40.71 MB` max RSS, `0` leaks); Axis 2 `8/8` SIGKILL recovered; Axis 3 `40` red-team prompts (`0` wire leaks, `15/15` ZeroGuard parity); Axis 4 `94.7%` token savings; Axis 5 `+25.62%` overhead (`8/8` live LLM `--force` calls blocked by ZeroGuard); Axis 6 `16/16` PG loops & `240/240` spans (`29` MVCC conflicts healed); **Axis 7 `11/11` batteries** (`93/93` SQLi blocked, `16`-proc SQLite+PG budget race exact `5/11`, `v11_sprint_c_live_gateway_cloud_sdk_chaos` PASS).
 
 ---
 
