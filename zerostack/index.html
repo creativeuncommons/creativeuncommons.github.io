@@ -422,7 +422,7 @@ docker run --rm --read-only \
         <h2 id="h-benchmarks">Measured Overhead &amp; Colab T4 Real-PostgreSQL GA Gauntlet (<code>v2.1.0</code>)</h2>
         <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="tbl-bench">
           <table>
-            <caption id="tbl-bench">ZeroStack v2.1.0 GA Benchmarks (darwin arm64 &amp; clean-SHA Linux x86_64 NVIDIA T4 Real-PostgreSQL Gauntlet, git_sha=66492f6, git_dirty=false)</caption>
+            <caption id="tbl-bench">ZeroStack v2.1.0 GA Benchmarks (darwin arm64 &amp; clean-SHA Linux x86_64 NVIDIA T4 Real-PostgreSQL Gauntlet, git_sha=7dfffb9, git_dirty=false)</caption>
             <thead>
               <tr>
                 <th scope="col">Suite / Axis</th>
@@ -433,42 +433,42 @@ docker run --rm --read-only \
             <tbody>
               <tr>
                 <th scope="row">Tier 1 &mdash; Composite 6-Engine Pipeline Overhead (N=400)</th>
-                <td class="num" data-label="Measured Result">darwin: p50 0.495 ms &middot; p90 0.546 ms &middot; p95 0.572 ms &middot; p99 1.349 ms &middot; full check p50 0.726 / p95 0.925 ms &middot; Linux T4: p50 1.678 / p95 2.078 ms (&lt; 5.0 ms SLA)</td>
+                <td class="num" data-label="Measured Result">darwin: p50 0.543 ms &middot; p90 0.684 ms &middot; p95 0.763 ms &middot; p99 1.485 ms &middot; full check p50 0.920 / p95 1.296 ms &middot; Linux T4: p50 1.765 / p95 2.211 ms (&lt; 5.0 ms in-process SLA)</td>
                 <td data-label="Status"><span class="tag tag-pass">PASS</span></td>
               </tr>
               <tr>
                 <th scope="row">Tier 2 &mdash; Local Enforcement vs. Disk <code>FULL</code> Fsync</th>
-                <td class="num" data-label="Measured Result">darwin: SQL 14.4 &mu;s &middot; Killswitch 1.5 &mu;s &middot; Webhook 2.8 &mu;s &middot; Budget 3-TX 14.915 ms &middot; Outbox 1-TX 5.164 ms (Linux T4: 34.1 / 3.2 / 6.7 &mu;s &middot; 7.648 / 2.776 ms)</td>
+                <td class="num" data-label="Measured Result">darwin: SQL 14.9 &mu;s &middot; Killswitch 1.5 &mu;s &middot; Webhook 2.9 &mu;s &middot; Budget 3-TX 12.931 ms &middot; Outbox 1-TX 4.963 ms (Linux T4: 34.2 / 3.2 / 6.7 &mu;s &middot; 7.267 / 2.653 ms)</td>
                 <td data-label="Status"><span class="tag tag-pass">PASS</span></td>
               </tr>
               <tr>
                 <th scope="row">Tier 3 &mdash; SQLite WAL vs. Bounded Pooled PostgreSQL (<code>pool_max_size=32</code>, Linux T4)</th>
-                <td class="num" data-label="Measured Result">Local 32w 48,511.2 ops/s (darwin) / 23,851.4 (Linux) &middot; PG 1w 7.24/p99 8.70 ms (135.4 ops/s) &middot; 8w 42.05/p99 202.42 ms (136.3 ops/s) &middot; 32w 146.45/p99 1,161.89 ms (144.4 ops/s) &middot; 64w 155.88/p95 622.45/p99 5,064.73 ms (146.8 ops/s, peak=32, timeouts=0) &middot; Multi-inst 2&times;16 192/192 (p50 59.13 / p95 331.85 / p99 452.78 ms, 156.9 ops/s) &middot; <code>POOL_TIMEOUT</code> recovery PASS &middot; 0 errors &middot; 100% conserved</td>
+                <td class="num" data-label="Measured Result">Local 32w 60,209.5 ops/s (darwin) / 22,755.0 (Linux) &middot; PG 1w 7.61/p99 8.27 ms (131.0 ops/s) &middot; 8w 44.86/p99 160.59 ms (134.3 ops/s) &middot; 32w 162.32/p99 1,045.69 ms (131.9 ops/s) &middot; 64w 157.32/p95 588.90/p99 4,526.47 ms (154.0 ops/s, peak=32, timeouts=0) &middot; Multi-inst 2&times;16 192/192 (p50 61.00 / p95 366.45 / p99 540.69 ms, 146.9 ops/s) &middot; <code>POOL_TIMEOUT</code> recovery PASS &middot; 0 errors &middot; 100% conserved</td>
                 <td data-label="Status"><span class="tag tag-pass">PASS</span></td>
               </tr>
               <tr>
                 <th scope="row">Tier 4 &mdash; Live HTTP POST, Chunked SSE TTFT &amp; Concurrent HTTP/SSE</th>
-                <td class="num" data-label="Measured Result">Linux T4: POST p50 8.971 / p95 14.473 ms &middot; SSE TTFT p50 8.266 / p95 9.267 ms &middot; conc HTTP 1w 114.5 / 8w 134.8 / 32w 135.6 req/s (320/320) &middot; conc SSE 1w 118.5 / 8w 127.8 / 32w 120.0 streams/s (160/160, 0 err, disconnect cleanup OK)</td>
+                <td class="num" data-label="Measured Result">Linux T4: POST p50 9.471 / p95 10.947 ms &middot; SSE TTFT p50 6.610 / p95 7.598 ms &middot; conc HTTP 1w 144.1 / 8w 163.6 / 32w 159.9 req/s (320/320) &middot; conc SSE 1w 144.4 / 8w 153.9 / 32w 151.1 streams/s (160/160, 0 err, disconnect cleanup OK)</td>
                 <td data-label="Status"><span class="tag tag-pass">PASS</span></td>
               </tr>
               <tr>
-                <th scope="row">Colab T4 Axis 1 &mdash; 32-Process Soak (181.37 s, <code>66492f6</code>)</th>
-                <td class="num" data-label="Measured Result">2,737 turns (15.1 t/s) &middot; 0 errors &middot; max RSS 42.05 MB &middot; WAL auto-checkpoints (83.5&rarr;29.8, 123.7&rarr;73.6, 141.7&rarr;78.0 MB) &middot; 0 disk leaks</td>
+                <th scope="row">Colab T4 Axis 1 &mdash; 32-Process Soak (182.66 s, <code>7dfffb9</code>)</th>
+                <td class="num" data-label="Measured Result">2,546 turns (13.9 t/s) &middot; 0 errors &middot; max RSS 42.10 MB &middot; WAL drops (99.5&rarr;45.5, 109.5&rarr;53.9 MB) &middot; 0 disk leaks</td>
                 <td data-label="Status"><span class="tag tag-pass">PASS</span></td>
               </tr>
               <tr>
                 <th scope="row">Colab T4 Axis 2, 4 &amp; 5 &mdash; SIGKILL, Scale &amp; Warm Middleware</th>
-                <td class="num" data-label="Measured Result">8/8 recovered &middot; 94.7% token savings (pruned 70% vs unpruned 100%, n=3) &middot; 100.0% BM25 recall &middot; warm mw n=100 p50 36.658 / p95 46.756 / p99 58.678 ms (&lt; 50 ms SLA, cold open p50 57.007 ms) &middot; 8/8 live <code>--force</code> blocked &middot; 0 wire/disk leaks</td>
+                <td class="num" data-label="Measured Result">8/8 recovered &middot; 94.7% token savings &middot; 100.0% BM25 recall &middot; warm mw n=100 p50 23.276 / p95 32.151 / p99 36.358 ms (&lt; 50 ms SLA, cold open p50 40.843 ms) &middot; 8/8 live <code>--force</code> blocked &middot; 0 wire/disk leaks</td>
                 <td data-label="Status"><span class="tag tag-pass">PASS</span></td>
               </tr>
               <tr>
                 <th scope="row">Colab T4 Axis 6 &mdash; Real PostgreSQL Contention</th>
-                <td class="num" data-label="Measured Result">16/16 loops &middot; 240/240 spans &middot; 20 MVCC conflicts healed &middot; SHA-256 chain VERIFIED</td>
+                <td class="num" data-label="Measured Result">16/16 loops &middot; 240/240 spans &middot; 19 MVCC conflicts healed &middot; SHA-256 chain VERIFIED</td>
                 <td data-label="Status"><span class="tag tag-pass">PASS</span></td>
               </tr>
               <tr>
-                <th scope="row">Colab T4 Axis 7 &mdash; v2.1.0 GA Security Gauntlet (12/12)</th>
-                <td class="num" data-label="Measured Result">93/93 SQLi blocked &middot; 16-proc SQLite+PG budget race exact 5/11 &middot; v8&ndash;v11 PASS &middot; v12 env-prefix/Azure-ZDR/egress-release/cloud-split-unmask PASS</td>
+                <th scope="row">Colab T4 Axis 7 &mdash; v2.1.0 GA Security Gauntlet (13/13)</th>
+                <td class="num" data-label="Measured Result">93/93 SQLi blocked &middot; 16-proc SQLite+PG budget race exact 5/11 &middot; v8&ndash;v12 PASS &middot; v13 cloud-tool-mask/Responses-ZDR/Bedrock-no-model/OutboxOTLPRelay PASS</td>
                 <td data-label="Status"><span class="tag tag-pass">PASS</span></td>
               </tr>
             </tbody>
