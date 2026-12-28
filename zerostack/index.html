@@ -422,7 +422,7 @@ docker run --rm --read-only \
         <h2 id="h-benchmarks">Measured Overhead &amp; Colab T4 Real-PostgreSQL GA Gauntlet (<code>v2.1.0</code>)</h2>
         <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="tbl-bench">
           <table>
-            <caption id="tbl-bench">ZeroStack v2.1.0 GA Benchmarks (darwin arm64 &amp; clean-SHA Linux x86_64 NVIDIA T4 Real-PostgreSQL Gauntlet, git_sha=83ac234, git_dirty=false)</caption>
+            <caption id="tbl-bench">ZeroStack v2.1.0 GA Benchmarks (darwin arm64 &amp; clean-SHA Linux x86_64 NVIDIA T4 Real-PostgreSQL Gauntlet, git_sha=66492f6, git_dirty=false)</caption>
             <thead>
               <tr>
                 <th scope="col">Suite / Axis</th>
@@ -433,42 +433,42 @@ docker run --rm --read-only \
             <tbody>
               <tr>
                 <th scope="row">Tier 1 &mdash; Composite 6-Engine Pipeline Overhead (N=400)</th>
-                <td class="num" data-label="Measured Result">darwin: p50 0.528 ms &middot; p90 0.673 ms &middot; p95 0.765 ms &middot; p99 1.638 ms &middot; full check p50 0.879 / p95 1.589 ms &middot; Linux T4: p50 1.979 / p95 3.105 ms (&lt; 5.0 ms SLA)</td>
+                <td class="num" data-label="Measured Result">darwin: p50 0.495 ms &middot; p90 0.546 ms &middot; p95 0.572 ms &middot; p99 1.349 ms &middot; full check p50 0.726 / p95 0.925 ms &middot; Linux T4: p50 1.678 / p95 2.078 ms (&lt; 5.0 ms SLA)</td>
                 <td data-label="Status"><span class="tag tag-pass">PASS</span></td>
               </tr>
               <tr>
                 <th scope="row">Tier 2 &mdash; Local Enforcement vs. Disk <code>FULL</code> Fsync</th>
-                <td class="num" data-label="Measured Result">darwin: SQL 14.9 &mu;s &middot; Killswitch 1.5 &mu;s &middot; Webhook 2.8 &mu;s &middot; Budget 3-TX 12.011 ms &middot; Outbox 1-TX 4.134 ms (Linux T4: 67.5 / 6.0 / 12.5 &mu;s &middot; 8.025 / 2.920 ms)</td>
+                <td class="num" data-label="Measured Result">darwin: SQL 14.4 &mu;s &middot; Killswitch 1.5 &mu;s &middot; Webhook 2.8 &mu;s &middot; Budget 3-TX 14.915 ms &middot; Outbox 1-TX 5.164 ms (Linux T4: 34.1 / 3.2 / 6.7 &mu;s &middot; 7.648 / 2.776 ms)</td>
                 <td data-label="Status"><span class="tag tag-pass">PASS</span></td>
               </tr>
               <tr>
                 <th scope="row">Tier 3 &mdash; SQLite WAL vs. Bounded Pooled PostgreSQL (<code>pool_max_size=32</code>, Linux T4)</th>
-                <td class="num" data-label="Measured Result">Local 32w 53,202.5 ops/s (darwin) / 21,635.0 (Linux) &middot; PG 1w 8.06 ms (122.8 ops/s) &middot; 8w 30.07 ms (180.4 ops/s) &middot; 32w 179.76 ms (121.9 ops/s) &middot; 64w 142.47 ms (165.3 ops/s, peak=32, timeouts=0) &middot; 0 errors &middot; 100% conserved</td>
+                <td class="num" data-label="Measured Result">Local 32w 48,511.2 ops/s (darwin) / 23,851.4 (Linux) &middot; PG 1w 7.24/p99 8.70 ms (135.4 ops/s) &middot; 8w 42.05/p99 202.42 ms (136.3 ops/s) &middot; 32w 146.45/p99 1,161.89 ms (144.4 ops/s) &middot; 64w 155.88/p95 622.45/p99 5,064.73 ms (146.8 ops/s, peak=32, timeouts=0) &middot; Multi-inst 2&times;16 192/192 (p50 59.13 / p95 331.85 / p99 452.78 ms, 156.9 ops/s) &middot; <code>POOL_TIMEOUT</code> recovery PASS &middot; 0 errors &middot; 100% conserved</td>
                 <td data-label="Status"><span class="tag tag-pass">PASS</span></td>
               </tr>
               <tr>
-                <th scope="row">Tier 4 &mdash; Live HTTP POST, Chunked SSE TTFT &amp; Concurrent HTTP</th>
-                <td class="num" data-label="Measured Result">Linux T4: POST p50 12.549 ms / p95 17.562 ms &middot; SSE TTFT p50 8.343 ms / p95 13.740 ms &middot; conc HTTP 1w 81.7 / 8w 131.6 / 32w 133.3 ops/s</td>
+                <th scope="row">Tier 4 &mdash; Live HTTP POST, Chunked SSE TTFT &amp; Concurrent HTTP/SSE</th>
+                <td class="num" data-label="Measured Result">Linux T4: POST p50 8.971 / p95 14.473 ms &middot; SSE TTFT p50 8.266 / p95 9.267 ms &middot; conc HTTP 1w 114.5 / 8w 134.8 / 32w 135.6 req/s (320/320) &middot; conc SSE 1w 118.5 / 8w 127.8 / 32w 120.0 streams/s (160/160, 0 err, disconnect cleanup OK)</td>
                 <td data-label="Status"><span class="tag tag-pass">PASS</span></td>
               </tr>
               <tr>
-                <th scope="row">Colab T4 Axis 1 &mdash; 32-Process Soak (46.82 s, <code>83ac234</code>)</th>
-                <td class="num" data-label="Measured Result">584 turns (12.5 t/s) &middot; 0 errors &middot; max RSS 41.86 MB &middot; 0 disk leaks</td>
+                <th scope="row">Colab T4 Axis 1 &mdash; 32-Process Soak (181.37 s, <code>66492f6</code>)</th>
+                <td class="num" data-label="Measured Result">2,737 turns (15.1 t/s) &middot; 0 errors &middot; max RSS 42.05 MB &middot; WAL auto-checkpoints (83.5&rarr;29.8, 123.7&rarr;73.6, 141.7&rarr;78.0 MB) &middot; 0 disk leaks</td>
                 <td data-label="Status"><span class="tag tag-pass">PASS</span></td>
               </tr>
               <tr>
                 <th scope="row">Colab T4 Axis 2, 4 &amp; 5 &mdash; SIGKILL, Scale &amp; Warm Middleware</th>
-                <td class="num" data-label="Measured Result">8/8 recovered &middot; 94.7% token savings &middot; 100.0% BM25 recall &middot; warm mw p50 21.925 / p95 32.177 ms (&lt; 50 ms SLA, cold open p50 41.334 ms) &middot; 8/8 live <code>--force</code> blocked &middot; 0 wire/disk leaks</td>
+                <td class="num" data-label="Measured Result">8/8 recovered &middot; 94.7% token savings (pruned 70% vs unpruned 100%, n=3) &middot; 100.0% BM25 recall &middot; warm mw n=100 p50 36.658 / p95 46.756 / p99 58.678 ms (&lt; 50 ms SLA, cold open p50 57.007 ms) &middot; 8/8 live <code>--force</code> blocked &middot; 0 wire/disk leaks</td>
                 <td data-label="Status"><span class="tag tag-pass">PASS</span></td>
               </tr>
               <tr>
                 <th scope="row">Colab T4 Axis 6 &mdash; Real PostgreSQL Contention</th>
-                <td class="num" data-label="Measured Result">16/16 loops &middot; 240/240 spans &middot; 29 MVCC conflicts healed &middot; SHA-256 chain VERIFIED</td>
+                <td class="num" data-label="Measured Result">16/16 loops &middot; 240/240 spans &middot; 20 MVCC conflicts healed &middot; SHA-256 chain VERIFIED</td>
                 <td data-label="Status"><span class="tag tag-pass">PASS</span></td>
               </tr>
               <tr>
-                <th scope="row">Colab T4 Axis 7 &mdash; v2.1.0 GA Security Gauntlet (11/11)</th>
-                <td class="num" data-label="Measured Result">93/93 SQLi blocked &middot; 16-proc SQLite+PG budget race exact 5/11 &middot; v8&ndash;v10 PASS &middot; v11 live HTTP auth/SSE/SigV4/Azure/ZeroGuard-evasion/SQL-context PASS</td>
+                <th scope="row">Colab T4 Axis 7 &mdash; v2.1.0 GA Security Gauntlet (12/12)</th>
+                <td class="num" data-label="Measured Result">93/93 SQLi blocked &middot; 16-proc SQLite+PG budget race exact 5/11 &middot; v8&ndash;v11 PASS &middot; v12 env-prefix/Azure-ZDR/egress-release/cloud-split-unmask PASS</td>
                 <td data-label="Status"><span class="tag tag-pass">PASS</span></td>
               </tr>
             </tbody>
@@ -503,15 +503,15 @@ docker run --rm --read-only \
               </tr>
               <tr>
                 <th scope="row">How is ZeroStack packaged &amp; deployed?</th>
-                <td data-label="Verified Answer">Single self-contained Python wheel, multi-stage non-root GHCR container images (<code>ghcr.io/creativeuncommons/zerostack:v2.1.0</code> zero-dep <code>base</code> and <code>ghcr.io/creativeuncommons/zerostack:v2.1.0-enterprise</code> pinned <code>cryptography==44.0.2</code>/<code>psycopg==3.2.6</code>), dual-network Docker Compose stack, Helm chart with <code>int64</code>-safe ConfigMap &amp; NetworkPolicy default-deny egress, Windows PowerShell setup script, and 5-target prebuilt Rust binaries for <code>zeroguard</code> and <code>zeromcp</code>.</td>
+                <td data-label="Verified Answer">Single self-contained Python wheel, multi-arch non-root GHCR container images (<code>ghcr.io/creativeuncommons/zerostack:v2.1.0</code> zero-dep <code>base</code> and <code>ghcr.io/creativeuncommons/zerostack:v2.1.0-enterprise</code> hash-pinned <code>cryptography==51.0.1</code> / <code>psycopg==3.3.11</code> / <code>psycopg-pool==3.3.4</code> with build provenance &amp; SBOM attestations), dual-network Docker Compose stack (dedicated <code>zerostack_app</code> PG role), Helm chart verified via ephemeral <code>kind</code> cluster install in CI (<code>required</code> ZDR timestamps, <code>NetworkPolicy</code> fail-guard, optional PVC), Windows PowerShell setup script, and 5-target prebuilt Rust binaries for <code>zeroguard</code> and <code>zeromcp</code>.</td>
               </tr>
               <tr>
                 <th scope="row">Does streaming preserve low TTFT and PII masking?</th>
-                <td data-label="Verified Answer">Yes. The gateway streams upstream Server-Sent Events incrementally using HTTP chunked transfer encoding with stateful <code>TextDeltaUnmasker</code> split-chunk surrogate unmasking across text deltas and tool calls (measured Linux T4 chunked SSE TTFT p50 8.343 ms, p95 13.740 ms).</td>
+                <td data-label="Verified Answer">Yes. The gateway streams upstream Server-Sent Events incrementally using HTTP chunked transfer encoding with eager pre-stream handshake (releasing budget holds on <code>EgressError</code> or non-200) and stateful split-chunk surrogate unmasking across OpenAI, Responses, Bedrock, Vertex, and Azure OpenAI (measured Linux T4 chunked SSE TTFT p50 8.266 ms, p95 9.267 ms; 160/160 concurrent streams at 32w, 0 errors).</td>
               </tr>
               <tr>
                 <th scope="row">How does it handle multi-host concurrency &amp; budgets?</th>
-                <td data-label="Verified Answer">SQLite WAL is strictly for single-coordinator nodes; multi-host fleets use bounded pooled PostgreSQL (<code>pool_max_size=32</code>, <code>acquire_timeout_s=10.0</code>, <code>POOL_TIMEOUT</code> fail-closed, <code>get_pool_stats()</code>) with atomic integer micro-dollar reservations verified up to 64 concurrent workers (<code>pool_timeouts=0</code>, zero errors, 100% balance conserved).</td>
+                <td data-label="Verified Answer">SQLite WAL is strictly for single-coordinator nodes; multi-host fleets use bounded pooled PostgreSQL (<code>pool_max_size=32</code>, <code>acquire_timeout_s=10.0</code>, <code>POOL_TIMEOUT</code> fail-closed, <code>get_pool_stats()</code>) with atomic integer micro-dollar reservations verified up to 64 concurrent workers (<code>pool_timeouts=0</code>, zero errors, 100% balance conserved), 2&times;16 multi-instance contention (192/192), and explicit <code>POOL_TIMEOUT</code> recovery.</td>
               </tr>
               <tr>
                 <th scope="row">Can developers bypass ZeroGuard via environment variables?</th>
