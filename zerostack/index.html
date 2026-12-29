@@ -422,7 +422,7 @@ docker run --rm --read-only \
         <h2 id="h-benchmarks">Measured Overhead &amp; Colab T4 Real-PostgreSQL GA Gauntlet (<code>v2.1.0</code>)</h2>
         <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="tbl-bench">
           <table>
-            <caption id="tbl-bench">ZeroStack v2.1.0 GA Benchmarks (darwin arm64 &amp; clean-SHA Linux x86_64 NVIDIA T4 Real-PostgreSQL Gauntlet, git_sha=6c7f88c, git_dirty=false, RC=0)</caption>
+            <caption id="tbl-bench">ZeroStack v2.1.0 GA Benchmarks (darwin arm64 &amp; clean-SHA Linux x86_64 NVIDIA T4 Real-PostgreSQL Gauntlet, git_sha=4a97fd8, git_dirty=false, exit_code=0)</caption>
             <thead>
               <tr>
                 <th scope="col">Suite / Axis</th>
@@ -433,42 +433,42 @@ docker run --rm --read-only \
             <tbody>
               <tr>
                 <th scope="row">Tier 1 &mdash; Composite 6-Engine Pipeline Overhead (N=400)</th>
-                <td class="num" data-label="Measured Result">darwin: p50 0.487 ms &middot; p90 0.536 ms &middot; p95 0.563 ms &middot; p99 1.349 ms &middot; full check p50 0.741 / p95 0.991 ms &middot; Linux T4: p50 2.095 / p95 2.750 ms (&lt; 5.0 ms in-process SLA)</td>
+                <td class="num" data-label="Measured Result">darwin: p50 0.494 ms &middot; p90 0.547 ms &middot; p95 0.571 ms &middot; p99 1.354 ms &middot; full check p50 0.734 / p95 0.985 ms &middot; Linux T4: p50 1.625 / p95 2.178 ms (&lt; 5.0 ms in-process SLA)</td>
                 <td data-label="Status"><span class="tag tag-pass">PASS</span></td>
               </tr>
               <tr>
                 <th scope="row">Tier 2 &mdash; Local Enforcement vs. Disk <code>FULL</code> Fsync</th>
-                <td class="num" data-label="Measured Result">darwin: SQL 14.5 &mu;s &middot; Killswitch 1.5 &mu;s &middot; Webhook 2.8 &mu;s &middot; Budget 3-TX 13.927 ms &middot; Outbox 1-TX 5.006 ms (Linux T4: 70.7 &mu;s &middot; 7.868 / 3.013 ms)</td>
+                <td class="num" data-label="Measured Result">darwin: SQL 14.5 &mu;s &middot; Killswitch 1.5 &mu;s &middot; Webhook 2.7 &mu;s &middot; Budget 3-TX 13.062 ms &middot; Outbox 1-TX 4.798 ms (Linux T4: 33.7 &mu;s &middot; 7.071 / 2.611 ms)</td>
                 <td data-label="Status"><span class="tag tag-pass">PASS</span></td>
               </tr>
               <tr>
                 <th scope="row">Tier 3 &mdash; SQLite WAL vs. Bounded Pooled PostgreSQL (<code>pool_max_size=32</code>, Linux T4)</th>
-                <td class="num" data-label="Measured Result">Local 32w 56,182.5 ops/s (darwin) / 22,492.0 (Linux) &middot; PG 1w 8.28/p99 9.15 ms (119.7 ops/s) &middot; 8w 28.28/p99 161.43 ms (181.6 ops/s) &middot; 32w 190.35/p99 883.14 ms (121.0 ops/s) &middot; 64w 157.25/p95 531.36/p99 5,270.09 ms (156.6 ops/s, peak=32, timeouts=0) &middot; Multi-inst 2&times;16 192/192 (p50 87.99 / p95 438.88 / p99 555.85 ms, 107.3 ops/s) &middot; <code>POOL_TIMEOUT</code> recovery PASS &middot; 0 errors &middot; 100% conserved</td>
+                <td class="num" data-label="Measured Result">Local 32w 61,469.0 ops/s (darwin) / 19,631.7 (Linux) &middot; PG 1w 7.73/p99 13.96 ms (125.9 ops/s) &middot; 8w 25.31/p99 146.27 ms (195.7 ops/s) &middot; 32w 127.41/p99 614.74 ms (174.7 ops/s) &middot; 64w 160.82/p95 606.08/p99 5,521.35 ms (151.5 ops/s, peak=32, timeouts=0) &middot; Multi-inst 2&times;16 192/192 (p50 47.98 / p95 279.45 / p99 379.57 ms, 172.7 ops/s) &middot; <code>POOL_TIMEOUT</code> recovery PASS &middot; 0 errors &middot; 100% conserved</td>
                 <td data-label="Status"><span class="tag tag-pass">PASS</span></td>
               </tr>
               <tr>
                 <th scope="row">Tier 4 &mdash; Live HTTP POST, Chunked SSE TTFT &amp; Concurrent HTTP/SSE</th>
-                <td class="num" data-label="Measured Result">Linux T4: POST p50 9.049 / p95 16.491 ms &middot; SSE TTFT p50 7.386 / p95 9.156 ms &middot; conc HTTP 1w 125.6 / 8w 148.2 / 32w 150.1 req/s (320/320) &middot; conc SSE 1w 128.6 / 8w 135.3 / 32w 138.9 streams/s (160/160, 0 err, disconnect cleanup OK)</td>
+                <td class="num" data-label="Measured Result">Linux T4: POST p50 7.524 / p95 11.309 ms &middot; SSE TTFT p50 6.664 / p95 8.003 ms &middot; conc HTTP 1w 132.4 / 8w 160.8 / 32w 139.9 req/s (320/320) &middot; conc SSE 1w 125.3 / 8w 138.3 / 32w 130.4 streams/s (160/160, 0 err, disconnect cleanup OK)</td>
                 <td data-label="Status"><span class="tag tag-pass">PASS</span></td>
               </tr>
               <tr>
-                <th scope="row">Colab T4 Axis 1 &mdash; 32-Process Soak (182.59 s, <code>6c7f88c</code>)</th>
-                <td class="num" data-label="Measured Result">2,520 turns (13.8 t/s) &middot; 0 errors &middot; 0 disk leaks</td>
+                <th scope="row">Colab T4 Axis 1 &mdash; 32-Process Soak (181.76 s, <code>4a97fd8</code>)</th>
+                <td class="num" data-label="Measured Result">2,873 turns (15.8 t/s) &middot; 0 errors &middot; 0 disk leaks</td>
                 <td data-label="Status"><span class="tag tag-pass">PASS</span></td>
               </tr>
               <tr>
                 <th scope="row">Colab T4 Axis 2, 4 &amp; 5 &mdash; SIGKILL, Scale &amp; Warm Middleware</th>
-                <td class="num" data-label="Measured Result">8/8 recovered &middot; 94.7% token savings &middot; 100.0% BM25 recall &middot; warm mw n=100 p50 23.002 / p95 32.744 / p99 38.855 ms (&lt; 50 ms SLA, cold open p50 42.204 ms) &middot; 8/8 live <code>--force</code> blocked &middot; 0 wire/disk leaks</td>
+                <td class="num" data-label="Measured Result">8/8 recovered &middot; 94.7% token savings &middot; 100.0% BM25 recall &middot; warm mw n=100 p50 22.007 / p95 41.308 / p99 51.858 ms (&lt; 50 ms SLA, cold open p50 39.142 ms) &middot; 8/8 live <code>--force</code> blocked &middot; 0 wire/disk leaks</td>
                 <td data-label="Status"><span class="tag tag-pass">PASS</span></td>
               </tr>
               <tr>
                 <th scope="row">Colab T4 Axis 6 &mdash; Real PostgreSQL Contention</th>
-                <td class="num" data-label="Measured Result">16/16 loops &middot; 240/240 spans &middot; 24 MVCC conflicts healed &middot; SHA-256 chain VERIFIED</td>
+                <td class="num" data-label="Measured Result">16/16 loops &middot; 240/240 spans &middot; 26 MVCC conflicts healed &middot; SHA-256 chain VERIFIED</td>
                 <td data-label="Status"><span class="tag tag-pass">PASS</span></td>
               </tr>
               <tr>
-                <th scope="row">Colab T4 Axis 7 &mdash; v2.1.0 GA Security Gauntlet (17/17, <code>RC=0</code>)</th>
-                <td class="num" data-label="Measured Result">93/93 SQLi blocked &middot; 16-proc SQLite+PG budget race exact 5/11 &middot; v8&ndash;v16 PASS &middot; v17 cache/thinking token billing, Vertex dual-key check &amp; DNS settle_zero PASS</td>
+                <th scope="row">Colab T4 Axis 7 &mdash; v2.1.0 GA Security Gauntlet (18/18, <code>exit_code=0</code>)</th>
+                <td class="num" data-label="Measured Result">93/93 SQLi blocked &middot; 16-proc SQLite+PG budget race exact 5/11 &middot; v8&ndash;v17 PASS &middot; v18 ZS-K-01 mixed tool-shape block, J-01 durable streaming accounting, candidate caps &amp; partial-stream fallback PASS</td>
                 <td data-label="Status"><span class="tag tag-pass">PASS</span></td>
               </tr>
             </tbody>
@@ -507,7 +507,7 @@ docker run --rm --read-only \
               </tr>
               <tr>
                 <th scope="row">Does streaming preserve low TTFT and PII masking?</th>
-                <td data-label="Verified Answer">Yes. The gateway streams upstream Server-Sent Events incrementally using HTTP chunked transfer encoding with eager pre-stream handshake (releasing budget holds on <code>EgressError</code> or non-200) and stateful split-chunk surrogate unmasking across OpenAI, Responses, Bedrock, Vertex, and Azure OpenAI (measured Linux T4 chunked SSE TTFT p50 7.386 ms, p95 9.156 ms; 160/160 concurrent streams at 32w, 0 errors).</td>
+                <td data-label="Verified Answer">Yes. The gateway streams upstream Server-Sent Events incrementally using HTTP chunked transfer encoding with eager pre-stream handshake (persisting <code>DISPATCHED</code> before transport and settling zero on <code>EgressError</code> or upstream <code>4xx</code>) and stateful split-chunk surrogate unmasking across OpenAI, Responses, Bedrock, Vertex, and Azure OpenAI (measured Linux T4 chunked SSE TTFT p50 6.664 ms, p95 8.003 ms; 160/160 concurrent streams at 32w, 0 errors).</td>
               </tr>
               <tr>
                 <th scope="row">How does it handle multi-host concurrency &amp; budgets?</th>
