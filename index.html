@@ -211,7 +211,7 @@
       <div class="container">
         <span class="section-index">03 / Empirical Verification</span>
         <h2 id="sec-proof">Measured Production Guarantees</h2>
-        <p class="prose">Validated locally on Apple Silicon (<code>macOS arm64</code>, <code>163/163</code> suite tests), cross-platform GitHub Actions CI (<strong>10/10 GREEN</strong>: Ubuntu Py 3.10&ndash;3.13, <code>macos-latest</code> Py 3.12, Windows Py 3.12, Rust <code>--locked</code>, wheel smoke, real PG + <code>--require-hashes</code> <code>13/13</code> gauntlet, Compose DML-only RBAC + PG row smoke &amp; ephemeral <code>kind</code> Helm install w/ OTel sidecar &amp; PVC), and a clean-SHA 7-axis Linux <code>x86_64</code> / NVIDIA T4 gauntlet (<code>git_sha=7dfffb9</code>, <code>git_dirty=false</code>) backed by real PostgreSQL and local LLM inference.</p>
+        <p class="prose">Validated locally on Apple Silicon (<code>macOS arm64</code>, <code>168/168</code> suite tests), cross-platform GitHub Actions CI (<strong>10/10 GREEN</strong>: Ubuntu Py 3.10&ndash;3.13, <code>macos-latest</code> Py 3.12, Windows Py 3.12, Rust <code>--locked</code>, wheel smoke, real PG + <code>--require-hashes</code> <code>14/14</code> gauntlet, <code>.dockerignore</code> canary builds, Compose append-only RBAC + OTLP sidecar arrival &amp; ephemeral <code>kind</code> Helm install w/ OTel sidecar &amp; PVC), and a clean-SHA 7-axis Linux <code>x86_64</code> / NVIDIA T4 gauntlet (<code>git_sha=60ada90</code>, <code>git_dirty=false</code>) backed by real PostgreSQL and local LLM inference.</p>
 
         <dl class="spec-list">
           <div>
